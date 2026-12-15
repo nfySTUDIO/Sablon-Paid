@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
@@ -6,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
+import 'package:image_picker/image_picker.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -123,18 +125,20 @@ class SablonApp extends StatefulWidget {
 
 class _SablonAppState extends State<SablonApp> {
   TemaBackground _temaAktif = TemaBackground.indigoTerang;
+  String? _pathGambarBackground;
   bool _selesaiSplash = false;
 
   @override
   void initState() {
     super.initState();
-    _muatTemaTersimpan();
+    _muatPengaturanTersimpan();
   }
 
-  Future<void> _muatTemaTersimpan() async {
-    final namaTema = await DatabaseHelper.instance.getPengaturanTema();
-    TemaBackground temaDimuat = TemaBackground.indigoTerang;
+  Future<void> _muatPengaturanTersimpan() async {
+    final namaTema = await DatabaseHelper.instance.getPengaturan('tema_background');
+    final pathBg = await DatabaseHelper.instance.getPengaturan('gambar_background');
 
+    TemaBackground temaDimuat = TemaBackground.indigoTerang;
     if (namaTema != null) {
       for (var item in TemaBackground.values) {
         if (item.name == namaTema) {
@@ -144,9 +148,15 @@ class _SablonAppState extends State<SablonApp> {
       }
     }
 
+    String? pathValid;
+    if (pathBg != null && pathBg.isNotEmpty && File(pathBg).existsSync()) {
+      pathValid = pathBg;
+    }
+
     if (mounted) {
       setState(() {
         _temaAktif = temaDimuat;
+        _pathGambarBackground = pathValid;
       });
     }
   }
@@ -155,7 +165,15 @@ class _SablonAppState extends State<SablonApp> {
     setState(() {
       _temaAktif = temaBaru;
     });
-    await DatabaseHelper.instance.simpanPengaturanTema(temaBaru.name);
+    await DatabaseHelper.instance.simpanPengaturan('tema_background', temaBaru.name);
+  }
+
+  Future<void> _gantiGambarBackground(String? pathBaru) async {
+    setState(() {
+      _pathGambarBackground = pathBaru;
+    });
+    await DatabaseHelper.instance
+        .simpanPengaturan('gambar_background', pathBaru ?? '');
   }
 
   void _lanjutKeBeranda() {
@@ -185,10 +203,13 @@ class _SablonAppState extends State<SablonApp> {
           ? HomePage(
               temaAktif: _temaAktif,
               temaConfig: config,
+              pathGambarBackground: _pathGambarBackground,
               onTemaChanged: _gantiTema,
+              onGambarBackgroundChanged: _gantiGambarBackground,
             )
           : SplashScreenPage(
               temaConfig: config,
+              pathGambarBackground: _pathGambarBackground,
               onSelesai: _lanjutKeBeranda,
             ),
     );
@@ -197,11 +218,13 @@ class _SablonAppState extends State<SablonApp> {
 
 class SplashScreenPage extends StatefulWidget {
   final TemaConfig temaConfig;
+  final String? pathGambarBackground;
   final VoidCallback onSelesai;
 
   const SplashScreenPage({
     super.key,
     required this.temaConfig,
+    required this.pathGambarBackground,
     required this.onSelesai,
   });
 
@@ -229,77 +252,93 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
   @override
   Widget build(BuildContext context) {
     final cfg = widget.temaConfig;
+    final hasCustomBg = widget.pathGambarBackground != null &&
+        File(widget.pathGambarBackground!).existsSync();
 
     return Scaffold(
       backgroundColor: cfg.scaffoldBgColor,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 28),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 128,
-                height: 128,
-                decoration: BoxDecoration(
-                  color: cfg.summaryBgColor,
-                  borderRadius: BorderRadius.circular(28),
-                  border: Border.all(color: cfg.appBarColor, width: 2.5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: cfg.appBarColor.withOpacity(0.22),
-                      blurRadius: 18,
-                      offset: const Offset(0, 8),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (hasCustomBg) ...[
+            Image.file(
+              File(widget.pathGambarBackground!),
+              fit: BoxFit.cover,
+            ),
+            Container(
+              color: cfg.scaffoldBgColor.withOpacity(0.72),
+            ),
+          ],
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 28),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 128,
+                    height: 128,
+                    decoration: BoxDecoration(
+                      color: cfg.summaryBgColor.withOpacity(0.95),
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(color: cfg.appBarColor, width: 2.5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: cfg.appBarColor.withOpacity(0.22),
+                          blurRadius: 18,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.print_rounded,
-                      size: 56,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.print_rounded,
+                          size: 56,
+                          color: cfg.appBarColor,
+                        ),
+                        const SizedBox(height: 6),
+                        Icon(
+                          Icons.layers_rounded,
+                          size: 24,
+                          color: Colors.amber.shade700,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    'nfy STUDIO',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.5,
+                      color: cfg.textPrimaryColor,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Kas & Order Sablon Plastik',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: cfg.textSecondaryColor,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  SizedBox(
+                    width: 26,
+                    height: 26,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.8,
                       color: cfg.appBarColor,
                     ),
-                    const SizedBox(height: 6),
-                    Icon(
-                      Icons.layers_rounded,
-                      size: 24,
-                      color: Colors.amber.shade700,
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 24),
-              Text(
-                'nfy STUDIO',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.5,
-                  color: cfg.textPrimaryColor,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'Kas & Order Sablon Plastik',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: cfg.textSecondaryColor,
-                ),
-              ),
-              const SizedBox(height: 28),
-              SizedBox(
-                width: 26,
-                height: 26,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.8,
-                  color: cfg.appBarColor,
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -313,7 +352,7 @@ class DatabaseHelper {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('sablon_book_v6.db');
+    _database = await _initDB('sablon_book_v7.db');
     return _database!;
   }
 
@@ -358,22 +397,22 @@ class DatabaseHelper {
     );
   }
 
-  Future<void> simpanPengaturanTema(String namaTema) async {
+  Future<void> simpanPengaturan(String kunci, String nilai) async {
     final db = await instance.database;
     await db.insert(
       'pengaturan',
-      {'kunci': 'tema_background', 'nilai': namaTema},
+      {'kunci': kunci, 'nilai': nilai},
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
 
-  Future<String?> getPengaturanTema() async {
+  Future<String?> getPengaturan(String kunci) async {
     final db = await instance.database;
     final rows = await db.query(
       'pengaturan',
       columns: ['nilai'],
       where: 'kunci = ?',
-      whereArgs: ['tema_background'],
+      whereArgs: [kunci],
       limit: 1,
     );
     if (rows.isEmpty) return null;
@@ -435,13 +474,17 @@ class DatabaseHelper {
 class HomePage extends StatefulWidget {
   final TemaBackground temaAktif;
   final TemaConfig temaConfig;
+  final String? pathGambarBackground;
   final ValueChanged<TemaBackground> onTemaChanged;
+  final ValueChanged<String?> onGambarBackgroundChanged;
 
   const HomePage({
     super.key,
     required this.temaAktif,
     required this.temaConfig,
+    required this.pathGambarBackground,
     required this.onTemaChanged,
+    required this.onGambarBackgroundChanged,
   });
 
   @override
@@ -495,54 +538,141 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  Future<void> _pilihGambarDariGaleri(StateSetter setModalState) async {
+    try {
+      final picker = ImagePicker();
+      final XFile? pickedFile = await picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 85,
+      );
+      if (pickedFile != null) {
+        final appDir = await getDatabasesPath();
+        final fileName =
+            'bg_${DateTime.now().millisecondsSinceEpoch}${p.extension(pickedFile.path)}';
+        final savedPath = p.join(appDir, fileName);
+        await File(pickedFile.path).copy(savedPath);
+
+        await widget.onGambarBackgroundChanged(savedPath);
+        setModalState(() {});
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Gagal mengambil gambar dari galeri: $e')),
+        );
+      }
+    }
+  }
+
   void _showSettingsDialog() {
     TemaBackground pilihanSementara = widget.temaAktif;
 
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setModalState) {
+            final hasCustomBg = widget.pathGambarBackground != null &&
+                File(widget.pathGambarBackground!).existsSync();
+
             return Padding(
               padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Text(
-                    'Settings — Tema Background',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Pilihan tema otomatis tersimpan di database lokal:',
-                    style: TextStyle(fontSize: 13),
-                  ),
-                  const SizedBox(height: 8),
-                  ...TemaBackground.values.map((tema) {
-                    final itemConfig = TemaConfig.dariPilihan(tema);
-                    return RadioListTile<TemaBackground>(
-                      value: tema,
-                      groupValue: pilihanSementara,
-                      title: Text(itemConfig.judul,
-                          style: const TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: Text(itemConfig.deskripsi,
-                          style: const TextStyle(fontSize: 12)),
-                      secondary: CircleAvatar(
-                        radius: 14,
-                        backgroundColor: itemConfig.appBarColor,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Settings — Tema & Background',
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                            color: widget.temaConfig.dividerColor),
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      onChanged: (nilai) {
-                        if (nilai != null) {
-                          setModalState(() {
-                            pilihanSementara = nilai;
-                          });
-                          widget.onTemaChanged(nilai);
-                        }
-                      },
-                    );
-                  }),
-                ],
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Text(
+                            'Gambar Background dari Galeri HP',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 14),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            hasCustomBg
+                                ? 'Gambar galeri aktif & tersimpan otomatis'
+                                : 'Belum memakai gambar galeri (memakai warna tema)',
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  onPressed: () =>
+                                      _pilihGambarDariGaleri(setModalState),
+                                  icon: const Icon(Icons.photo_library),
+                                  label: const Text('Pilih dari Galeri'),
+                                ),
+                              ),
+                              if (hasCustomBg) ...[
+                                const SizedBox(width: 8),
+                                TextButton.icon(
+                                  onPressed: () async {
+                                    await widget.onGambarBackgroundChanged(null);
+                                    setModalState(() {});
+                                  },
+                                  icon: const Icon(Icons.delete_outline,
+                                      color: Colors.red),
+                                  label: const Text('Hapus',
+                                      style: TextStyle(color: Colors.red)),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    const Text(
+                      'Tema Warna & Aksen:',
+                      style:
+                          TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 4),
+                    ...TemaBackground.values.map((tema) {
+                      final itemConfig = TemaConfig.dariPilihan(tema);
+                      return RadioListTile<TemaBackground>(
+                        value: tema,
+                        groupValue: pilihanSementara,
+                        title: Text(itemConfig.judul,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w600)),
+                        subtitle: Text(itemConfig.deskripsi,
+                            style: const TextStyle(fontSize: 12)),
+                        secondary: CircleAvatar(
+                          radius: 14,
+                          backgroundColor: itemConfig.appBarColor,
+                        ),
+                        onChanged: (nilai) {
+                          if (nilai != null) {
+                            setModalState(() {
+                              pilihanSementara = nilai;
+                            });
+                            widget.onTemaChanged(nilai);
+                          }
+                        },
+                      );
+                    }),
+                  ],
+                ),
               ),
             );
           },
@@ -1033,6 +1163,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final cfg = widget.temaConfig;
     int kasBersih = totalUangMasuk - totalPengeluaran;
+    final hasCustomBg = widget.pathGambarBackground != null &&
+        File(widget.pathGambarBackground!).existsSync();
 
     return DefaultTabController(
       length: 2,
@@ -1050,7 +1182,7 @@ class _HomePageState extends State<HomePage> {
               onPressed: _showKalkulatorHppDialog,
             ),
             IconButton(
-              tooltip: 'Settings Tema Background',
+              tooltip: 'Settings Tema & Background',
               icon: const Icon(Icons.settings),
               onPressed: _showSettingsDialog,
             ),
@@ -1065,168 +1197,190 @@ class _HomePageState extends State<HomePage> {
             ],
           ),
         ),
-        body: Column(
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              color: cfg.summaryBgColor,
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _summaryTile('Kas Bersih (Tunai)', kasBersih,
-                          cfg.textPrimaryColor),
-                      _summaryTile('Piutang (Belum Lunas)', totalPiutang,
-                          Colors.orange.shade600),
-                    ],
-                  ),
-                  Divider(color: cfg.dividerColor),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _summaryTile('Uang Masuk (DP/Lunas)', totalUangMasuk,
-                          Colors.green.shade600),
-                      _summaryTile('Total Belanja Bahan', totalPengeluaran,
-                          Colors.red.shade500),
-                    ],
-                  ),
-                ],
+            if (hasCustomBg) ...[
+              Image.file(
+                File(widget.pathGambarBackground!),
+                fit: BoxFit.cover,
               ),
-            ),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  ListView.builder(
-                    itemCount: _listPesanan.length,
-                    itemBuilder: (context, index) {
-                      final item = _listPesanan[index];
-                      int sisa = (item['total'] as int) - (item['dp'] as int);
-                      bool isLunas = item['status'] == 'Lunas';
+              Container(
+                color: cfg.scaffoldBgColor.withOpacity(0.72),
+              ),
+            ],
+            Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  color: cfg.summaryBgColor.withOpacity(hasCustomBg ? 0.90 : 1.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _summaryTile('Kas Bersih (Tunai)', kasBersih,
+                              cfg.textPrimaryColor),
+                          _summaryTile('Piutang (Belum Lunas)', totalPiutang,
+                              Colors.orange.shade600),
+                        ],
+                      ),
+                      Divider(color: cfg.dividerColor),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _summaryTile('Uang Masuk (DP/Lunas)', totalUangMasuk,
+                              Colors.green.shade600),
+                          _summaryTile('Total Belanja Bahan', totalPengeluaran,
+                              Colors.red.shade500),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: TabBarView(
+                    children: [
+                      ListView.builder(
+                        itemCount: _listPesanan.length,
+                        itemBuilder: (context, index) {
+                          final item = _listPesanan[index];
+                          int sisa =
+                              (item['total'] as int) - (item['dp'] as int);
+                          bool isLunas = item['status'] == 'Lunas';
 
-                      return Card(
-                        color: cfg.cardBgColor,
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 6),
-                        child: ListTile(
-                          title: Text(
-                              '${item['pelanggan']} (${item['qty']} plastik(kg))',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: cfg.textPrimaryColor)),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('${item['detail']} • ${item['tanggal']}',
-                                  style:
-                                      TextStyle(color: cfg.textSecondaryColor)),
-                              Text(
-                                'Total: ${currencyFormatter.format(item['total'])} | DP: ${currencyFormatter.format(item['dp'])}',
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color: cfg.textSecondaryColor),
-                              ),
-                              if (!isLunas)
-                                Text(
-                                  'Kurang: ${currencyFormatter.format(sisa)}',
-                                  style: const TextStyle(
-                                      color: Colors.red,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                            ],
-                          ),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                tooltip: 'Cetak Nota PDF',
-                                icon: Icon(Icons.print,
-                                    color: cfg.textPrimaryColor),
-                                onPressed: () => _cetakNotaPdf(item),
-                              ),
-                              IconButton(
-                                tooltip: 'Edit Order',
-                                icon: const Icon(Icons.edit_outlined,
-                                    color: Colors.amber),
-                                onPressed: () =>
-                                    _showFormOrderDialog(existingItem: item),
-                              ),
-                              if (isLunas)
-                                const Chip(
-                                  label: Text('LUNAS',
+                          return Card(
+                            color: cfg.cardBgColor
+                                .withOpacity(hasCustomBg ? 0.92 : 1.0),
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            child: ListTile(
+                              title: Text(
+                                  '${item['pelanggan']} (${item['qty']} plastik(kg))',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: cfg.textPrimaryColor)),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('${item['detail']} • ${item['tanggal']}',
                                       style: TextStyle(
-                                          color: Colors.white, fontSize: 11)),
-                                  backgroundColor: Colors.green,
-                                )
-                              else
-                                ElevatedButton(
-                                  onPressed: () async {
-                                    await DatabaseHelper.instance.lunasiPesanan(
-                                        item['id'], item['total']);
-                                    _refreshData();
-                                  },
-                                  child: const Text('Lunasi'),
-                                ),
-                              IconButton(
-                                tooltip: 'Hapus Order',
-                                icon: const Icon(Icons.delete_outline,
-                                    color: Colors.red),
-                                onPressed: () => _konfirmasiHapusOrder(item),
+                                          color: cfg.textSecondaryColor)),
+                                  Text(
+                                    'Total: ${currencyFormatter.format(item['total'])} | DP: ${currencyFormatter.format(item['dp'])}',
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: cfg.textSecondaryColor),
+                                  ),
+                                  if (!isLunas)
+                                    Text(
+                                      'Kurang: ${currencyFormatter.format(sisa)}',
+                                      style: const TextStyle(
+                                          color: Colors.red,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                ],
                               ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    tooltip: 'Cetak Nota PDF',
+                                    icon: Icon(Icons.print,
+                                        color: cfg.textPrimaryColor),
+                                    onPressed: () => _cetakNotaPdf(item),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Edit Order',
+                                    icon: const Icon(Icons.edit_outlined,
+                                        color: Colors.amber),
+                                    onPressed: () =>
+                                        _showFormOrderDialog(existingItem: item),
+                                  ),
+                                  if (isLunas)
+                                    const Chip(
+                                      label: Text('LUNAS',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 11)),
+                                      backgroundColor: Colors.green,
+                                    )
+                                  else
+                                    ElevatedButton(
+                                      onPressed: () async {
+                                        await DatabaseHelper.instance
+                                            .lunasiPesanan(
+                                                item['id'], item['total']);
+                                        _refreshData();
+                                      },
+                                      child: const Text('Lunasi'),
+                                    ),
+                                  IconButton(
+                                    tooltip: 'Hapus Order',
+                                    icon: const Icon(Icons.delete_outline,
+                                        color: Colors.red),
+                                    onPressed: () =>
+                                        _konfirmasiHapusOrder(item),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      ListView.builder(
+                        itemCount: _listPengeluaran.length,
+                        itemBuilder: (context, index) {
+                          final item = _listPengeluaran[index];
+                          return Card(
+                            color: cfg.cardBgColor
+                                .withOpacity(hasCustomBg ? 0.92 : 1.0),
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            child: ListTile(
+                              leading: const Icon(Icons.shopping_bag,
+                                  color: Colors.red),
+                              title: Text(item['keterangan'],
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: cfg.textPrimaryColor)),
+                              subtitle: Text(item['tanggal'],
+                                  style: TextStyle(
+                                      color: cfg.textSecondaryColor)),
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    '- ${currencyFormatter.format(item['nominal'])}',
+                                    style: const TextStyle(
+                                        color: Colors.red,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Edit Pengeluaran',
+                                    icon: const Icon(Icons.edit_outlined,
+                                        color: Colors.amber),
+                                    onPressed: () =>
+                                        _showFormPengeluaranDialog(
+                                            existingItem: item),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Hapus Pengeluaran',
+                                    icon: const Icon(Icons.delete_outline,
+                                        color: Colors.red),
+                                    onPressed: () =>
+                                        _konfirmasiHapusPengeluaran(item),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
-                  ListView.builder(
-                    itemCount: _listPengeluaran.length,
-                    itemBuilder: (context, index) {
-                      final item = _listPengeluaran[index];
-                      return Card(
-                        color: cfg.cardBgColor,
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 6),
-                        child: ListTile(
-                          leading:
-                              const Icon(Icons.shopping_bag, color: Colors.red),
-                          title: Text(item['keterangan'],
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: cfg.textPrimaryColor)),
-                          subtitle: Text(item['tanggal'],
-                              style: TextStyle(color: cfg.textSecondaryColor)),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                '- ${currencyFormatter.format(item['nominal'])}',
-                                style: const TextStyle(
-                                    color: Colors.red,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              IconButton(
-                                tooltip: 'Edit Pengeluaran',
-                                icon: const Icon(Icons.edit_outlined,
-                                    color: Colors.amber),
-                                onPressed: () => _showFormPengeluaranDialog(
-                                    existingItem: item),
-                              ),
-                              IconButton(
-                                tooltip: 'Hapus Pengeluaran',
-                                icon: const Icon(Icons.delete_outline,
-                                    color: Colors.red),
-                                onPressed: () =>
-                                    _konfirmasiHapusPengeluaran(item),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),

@@ -19,10 +19,27 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-      - run: flutter create .
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/gradle-wrapper.properties') }}-${{ hashFiles('**/*.gradle*', '**/build.gradle.kts', '**/settings.gradle.kts') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+      - run: rm -rf android
+      - run: flutter create --platforms=android .
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: |
+          for i in 1 2 3; do
+            if flutter build apk --release; then
+              exit 0
+            fi
+            echo "Build gagal pada percobaan ke-$i, menunggu 15 detik..."
+            sleep 15
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
-          name: pembukuan-sablon-v2-apk
+          name: pembukuan-sablon-v8-apk
           path: build/app/outputs/flutter-apk/app-release.apk

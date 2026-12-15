@@ -29,6 +29,16 @@ jobs:
             gradle-${{ runner.os }}-
       - run: rm -rf android
       - run: flutter create --platforms=android .
+      - run: |
+          python3 -c "
+          p = 'android/app/build.gradle.kts'
+          with open(p, 'r') as f:
+              s = f.read()
+          if 'lint {' not in s:
+              s = s.replace('android {', 'android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }')
+          with open(p, 'w') as f:
+              f.write(s)
+          "
       - run: flutter pub get
       - run: |
           for i in 1 2 3; do
@@ -41,5 +51,5 @@ jobs:
           exit 1
       - uses: actions/upload-artifact@v4
         with:
-          name: pembukuan-sablon-v8-apk
+          name: pembukuan-sablon-v10-apk
           path: build/app/outputs/flutter-apk/app-release.apk

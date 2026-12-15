@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
@@ -11,19 +12,295 @@ void main() async {
   runApp(const SablonApp());
 }
 
-class SablonApp extends StatelessWidget {
+enum TemaBackground {
+  indigoTerang,
+  unguGelap,
+  gelapArang,
+  hijauMint,
+}
+
+class TemaConfig {
+  final String judul;
+  final String deskripsi;
+  final Brightness brightness;
+  final Color seedColor;
+  final Color appBarColor;
+  final Color appBarTextColor;
+  final Color scaffoldBgColor;
+  final Color summaryBgColor;
+  final Color cardBgColor;
+  final Color textPrimaryColor;
+  final Color textSecondaryColor;
+  final Color dividerColor;
+
+  const TemaConfig({
+    required this.judul,
+    required this.deskripsi,
+    required this.brightness,
+    required this.seedColor,
+    required this.appBarColor,
+    required this.appBarTextColor,
+    required this.scaffoldBgColor,
+    required this.summaryBgColor,
+    required this.cardBgColor,
+    required this.textPrimaryColor,
+    required this.textSecondaryColor,
+    required this.dividerColor,
+  });
+
+  static TemaConfig dariPilihan(TemaBackground pilihan) {
+    switch (pilihan) {
+      case TemaBackground.unguGelap:
+        return const TemaConfig(
+          judul: 'Ungu Gelap',
+          deskripsi: 'Latar belakang gelap dengan aksen ungu modern',
+          brightness: Brightness.dark,
+          seedColor: Colors.deepPurple,
+          appBarColor: Color(0xFF24143B),
+          appBarTextColor: Colors.white,
+          scaffoldBgColor: Color(0xFF120B1E),
+          summaryBgColor: Color(0xFF1E1330),
+          cardBgColor: Color(0xFF231638),
+          textPrimaryColor: Color(0xFFF3ECFF),
+          textSecondaryColor: Color(0xFFB9A8D9),
+          dividerColor: Color(0xFF3A2759),
+        );
+      case TemaBackground.gelapArang:
+        return const TemaConfig(
+          judul: 'Gelap Arang',
+          deskripsi: 'Latar belakang gelap netral untuk penggunaan malam hari',
+          brightness: Brightness.dark,
+          seedColor: Colors.indigo,
+          appBarColor: Color(0xFF1B1E26),
+          appBarTextColor: Colors.white,
+          scaffoldBgColor: Color(0xFF101216),
+          summaryBgColor: Color(0xFF181B22),
+          cardBgColor: Color(0xFF1E222B),
+          textPrimaryColor: Color(0xFFF1F3F5),
+          textSecondaryColor: Color(0xFFADB5BD),
+          dividerColor: Color(0xFF2C313C),
+        );
+      case TemaBackground.hijauMint:
+        return const TemaConfig(
+          judul: 'Hijau Mint',
+          deskripsi: 'Latar belakang cerah bernuansa hijau segar',
+          brightness: Brightness.light,
+          seedColor: Colors.teal,
+          appBarColor: Color(0xFF00695C),
+          appBarTextColor: Colors.white,
+          scaffoldBgColor: Color(0xFFF1F8F6),
+          summaryBgColor: Color(0xFFE0F2F1),
+          cardBgColor: Colors.white,
+          textPrimaryColor: Color(0xFF102A27),
+          textSecondaryColor: Color(0xFF4A6B66),
+          dividerColor: Color(0xFFB2DFDB),
+        );
+      case TemaBackground.indigoTerang:
+        return TemaConfig(
+          judul: 'Indigo Terang',
+          deskripsi: 'Tema bawaan cerah dengan aksen indigo',
+          brightness: Brightness.light,
+          seedColor: Colors.indigo,
+          appBarColor: Colors.indigo,
+          appBarTextColor: Colors.white,
+          scaffoldBgColor: const Color(0xFFF6F7FB),
+          summaryBgColor: Colors.indigo.shade50,
+          cardBgColor: Colors.white,
+          textPrimaryColor: const Color(0xFF1A1C24),
+          textSecondaryColor: const Color(0xFF5C6070),
+          dividerColor: const Color(0xFFDDE1EE),
+        );
+    }
+  }
+}
+
+class SablonApp extends StatefulWidget {
   const SablonApp({super.key});
 
   @override
+  State<SablonApp> createState() => _SablonAppState();
+}
+
+class _SablonAppState extends State<SablonApp> {
+  TemaBackground _temaAktif = TemaBackground.indigoTerang;
+  bool _selesaiSplash = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _muatTemaTersimpan();
+  }
+
+  Future<void> _muatTemaTersimpan() async {
+    final namaTema = await DatabaseHelper.instance.getPengaturanTema();
+    TemaBackground temaDimuat = TemaBackground.indigoTerang;
+
+    if (namaTema != null) {
+      for (var item in TemaBackground.values) {
+        if (item.name == namaTema) {
+          temaDimuat = item;
+          break;
+        }
+      }
+    }
+
+    if (mounted) {
+      setState(() {
+        _temaAktif = temaDimuat;
+      });
+    }
+  }
+
+  Future<void> _gantiTema(TemaBackground temaBaru) async {
+    setState(() {
+      _temaAktif = temaBaru;
+    });
+    await DatabaseHelper.instance.simpanPengaturanTema(temaBaru.name);
+  }
+
+  void _lanjutKeBeranda() {
+    if (mounted) {
+      setState(() {
+        _selesaiSplash = true;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final config = TemaConfig.dariPilihan(_temaAktif);
+
     return MaterialApp(
       title: 'Pembukuan Sablon',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        brightness: config.brightness,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: config.seedColor,
+          brightness: config.brightness,
+        ),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      home: _selesaiSplash
+          ? HomePage(
+              temaAktif: _temaAktif,
+              temaConfig: config,
+              onTemaChanged: _gantiTema,
+            )
+          : SplashScreenPage(
+              temaConfig: config,
+              onSelesai: _lanjutKeBeranda,
+            ),
+    );
+  }
+}
+
+class SplashScreenPage extends StatefulWidget {
+  final TemaConfig temaConfig;
+  final VoidCallback onSelesai;
+
+  const SplashScreenPage({
+    super.key,
+    required this.temaConfig,
+    required this.onSelesai,
+  });
+
+  @override
+  State<SplashScreenPage> createState() => _SplashScreenPageState();
+}
+
+class _SplashScreenPageState extends State<SplashScreenPage> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 2), () {
+      widget.onSelesai();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cfg = widget.temaConfig;
+
+    return Scaffold(
+      backgroundColor: cfg.scaffoldBgColor,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 28),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 128,
+                height: 128,
+                decoration: BoxDecoration(
+                  color: cfg.summaryBgColor,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: cfg.appBarColor, width: 2.5),
+                  boxShadow: [
+                    BoxShadow(
+                      color: cfg.appBarColor.withOpacity(0.22),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.print_rounded,
+                      size: 56,
+                      color: cfg.appBarColor,
+                    ),
+                    const SizedBox(height: 6),
+                    Icon(
+                      Icons.layers_rounded,
+                      size: 24,
+                      color: Colors.amber.shade700,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                'nfy STUDIO',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.5,
+                  color: cfg.textPrimaryColor,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Kas & Order Sablon Plastik',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: cfg.textSecondaryColor,
+                ),
+              ),
+              const SizedBox(height: 28),
+              SizedBox(
+                width: 26,
+                height: 26,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.8,
+                  color: cfg.appBarColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -36,7 +313,7 @@ class DatabaseHelper {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('sablon_book_v4.db');
+    _database = await _initDB('sablon_book_v6.db');
     return _database!;
   }
 
@@ -70,8 +347,37 @@ class DatabaseHelper {
             tanggal TEXT
           )
         ''');
+
+        await db.execute('''
+          CREATE TABLE pengaturan (
+            kunci TEXT PRIMARY KEY,
+            nilai TEXT
+          )
+        ''');
       },
     );
+  }
+
+  Future<void> simpanPengaturanTema(String namaTema) async {
+    final db = await instance.database;
+    await db.insert(
+      'pengaturan',
+      {'kunci': 'tema_background', 'nilai': namaTema},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<String?> getPengaturanTema() async {
+    final db = await instance.database;
+    final rows = await db.query(
+      'pengaturan',
+      columns: ['nilai'],
+      where: 'kunci = ?',
+      whereArgs: ['tema_background'],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return rows.first['nilai']?.toString();
   }
 
   Future<int> insertPesanan(Map<String, dynamic> row) async {
@@ -127,7 +433,16 @@ class DatabaseHelper {
 }
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final TemaBackground temaAktif;
+  final TemaConfig temaConfig;
+  final ValueChanged<TemaBackground> onTemaChanged;
+
+  const HomePage({
+    super.key,
+    required this.temaAktif,
+    required this.temaConfig,
+    required this.onTemaChanged,
+  });
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -178,6 +493,62 @@ class _HomePageState extends State<HomePage> {
       totalPiutang = piutang;
       totalPengeluaran = keluar;
     });
+  }
+
+  void _showSettingsDialog() {
+    TemaBackground pilihanSementara = widget.temaAktif;
+
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Settings — Tema Background',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Pilihan tema otomatis tersimpan di database lokal:',
+                    style: TextStyle(fontSize: 13),
+                  ),
+                  const SizedBox(height: 8),
+                  ...TemaBackground.values.map((tema) {
+                    final itemConfig = TemaConfig.dariPilihan(tema);
+                    return RadioListTile<TemaBackground>(
+                      value: tema,
+                      groupValue: pilihanSementara,
+                      title: Text(itemConfig.judul,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: Text(itemConfig.deskripsi,
+                          style: const TextStyle(fontSize: 12)),
+                      secondary: CircleAvatar(
+                        radius: 14,
+                        backgroundColor: itemConfig.appBarColor,
+                      ),
+                      onChanged: (nilai) {
+                        if (nilai != null) {
+                          setModalState(() {
+                            pilihanSementara = nilai;
+                          });
+                          widget.onTemaChanged(nilai);
+                        }
+                      },
+                    );
+                  }),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   Future<void> _konfirmasiHapusOrder(Map<String, dynamic> item) async {
@@ -425,7 +796,7 @@ class _HomePageState extends State<HomePage> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.indigo.shade50,
+                        color: widget.temaConfig.summaryBgColor,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(
@@ -441,7 +812,7 @@ class _HomePageState extends State<HomePage> {
                               style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 15,
-                                  color: Colors.green.shade800)),
+                                  color: Colors.green.shade600)),
                         ],
                       ),
                     ),
@@ -536,8 +907,8 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 16),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.indigo,
-                    foregroundColor: Colors.white,
+                    backgroundColor: widget.temaConfig.appBarColor,
+                    foregroundColor: widget.temaConfig.appBarTextColor,
                     padding: const EdgeInsets.symmetric(vertical: 14)),
                 onPressed: () async {
                   int qty = int.tryParse(qtyCtrl.text) ?? 0;
@@ -660,28 +1031,35 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final cfg = widget.temaConfig;
     int kasBersih = totalUangMasuk - totalPengeluaran;
 
     return DefaultTabController(
       length: 2,
       child: Scaffold(
+        backgroundColor: cfg.scaffoldBgColor,
         appBar: AppBar(
           title: const Text('Kas & Order Sablon',
               style: TextStyle(fontWeight: FontWeight.bold)),
-          backgroundColor: Colors.indigo,
-          foregroundColor: Colors.white,
+          backgroundColor: cfg.appBarColor,
+          foregroundColor: cfg.appBarTextColor,
           actions: [
             IconButton(
               tooltip: 'Kalkulator HPP',
               icon: const Icon(Icons.calculate),
               onPressed: _showKalkulatorHppDialog,
             ),
+            IconButton(
+              tooltip: 'Settings Tema Background',
+              icon: const Icon(Icons.settings),
+              onPressed: _showSettingsDialog,
+            ),
           ],
-          bottom: const TabBar(
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white70,
+          bottom: TabBar(
+            labelColor: cfg.appBarTextColor,
+            unselectedLabelColor: cfg.appBarTextColor.withOpacity(0.7),
             indicatorColor: Colors.amber,
-            tabs: [
+            tabs: const [
               Tab(text: 'ORDER SABLON'),
               Tab(text: 'BELANJA / BIAYA'),
             ],
@@ -691,25 +1069,26 @@ class _HomePageState extends State<HomePage> {
           children: [
             Container(
               padding: const EdgeInsets.all(16),
-              color: Colors.indigo.shade50,
+              color: cfg.summaryBgColor,
               child: Column(
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _summaryTile('Kas Bersih (Tunai)', kasBersih, Colors.indigo),
+                      _summaryTile('Kas Bersih (Tunai)', kasBersih,
+                          cfg.textPrimaryColor),
                       _summaryTile('Piutang (Belum Lunas)', totalPiutang,
-                          Colors.orange.shade800),
+                          Colors.orange.shade600),
                     ],
                   ),
-                  const Divider(),
+                  Divider(color: cfg.dividerColor),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       _summaryTile('Uang Masuk (DP/Lunas)', totalUangMasuk,
-                          Colors.green.shade700),
+                          Colors.green.shade600),
                       _summaryTile('Total Belanja Bahan', totalPengeluaran,
-                          Colors.red.shade700),
+                          Colors.red.shade500),
                     ],
                   ),
                 ],
@@ -726,20 +1105,26 @@ class _HomePageState extends State<HomePage> {
                       bool isLunas = item['status'] == 'Lunas';
 
                       return Card(
+                        color: cfg.cardBgColor,
                         margin: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
                         child: ListTile(
                           title: Text(
                               '${item['pelanggan']} (${item['qty']} plastik(kg))',
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.bold)),
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: cfg.textPrimaryColor)),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('${item['detail']} • ${item['tanggal']}'),
+                              Text('${item['detail']} • ${item['tanggal']}',
+                                  style:
+                                      TextStyle(color: cfg.textSecondaryColor)),
                               Text(
                                 'Total: ${currencyFormatter.format(item['total'])} | DP: ${currencyFormatter.format(item['dp'])}',
-                                style: const TextStyle(fontSize: 12),
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color: cfg.textSecondaryColor),
                               ),
                               if (!isLunas)
                                 Text(
@@ -755,8 +1140,8 @@ class _HomePageState extends State<HomePage> {
                             children: [
                               IconButton(
                                 tooltip: 'Cetak Nota PDF',
-                                icon: const Icon(Icons.print,
-                                    color: Colors.indigo),
+                                icon: Icon(Icons.print,
+                                    color: cfg.textPrimaryColor),
                                 onPressed: () => _cetakNotaPdf(item),
                               ),
                               IconButton(
@@ -799,15 +1184,18 @@ class _HomePageState extends State<HomePage> {
                     itemBuilder: (context, index) {
                       final item = _listPengeluaran[index];
                       return Card(
+                        color: cfg.cardBgColor,
                         margin: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
                         child: ListTile(
                           leading:
                               const Icon(Icons.shopping_bag, color: Colors.red),
                           title: Text(item['keterangan'],
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.bold)),
-                          subtitle: Text(item['tanggal']),
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: cfg.textPrimaryColor)),
+                          subtitle: Text(item['tanggal'],
+                              style: TextStyle(color: cfg.textSecondaryColor)),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -856,8 +1244,8 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(width: 12),
             FloatingActionButton.extended(
               heroTag: 'btnIn',
-              backgroundColor: Colors.indigo,
-              foregroundColor: Colors.white,
+              backgroundColor: cfg.appBarColor,
+              foregroundColor: cfg.appBarTextColor,
               onPressed: () => _showFormOrderDialog(),
               icon: const Icon(Icons.add),
               label: const Text('Order Sablon'),
@@ -873,7 +1261,8 @@ class _HomePageState extends State<HomePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(title,
-            style: const TextStyle(fontSize: 12, color: Colors.black54)),
+            style: TextStyle(
+                fontSize: 12, color: widget.temaConfig.textSecondaryColor)),
         Text(
           currencyFormatter.format(amount),
           style: TextStyle(

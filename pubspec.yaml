@@ -1,4 +1,4 @@
-name: Sablon_Paid
+name: sablon_pid
 description: Aplikasi Android pembukuan usaha sablon plastik dengan background gambar dari galeri HP, penyimpanan pengaturan di SQLite, splash screen nfy STUDIO, edit/hapus transaksi, kalkulator HPP, dan cetak nota PDF.
 publish_to: 'none'
 version: 1.6.0+7

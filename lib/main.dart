@@ -262,14 +262,14 @@ class _HomePageState extends State<HomePage> {
         return StatefulBuilder(
           builder: (context, setModalState) {
             void hitung() {
-              int kaos = int.tryParse(kaosCtrl.text) ?? 0;
+              int plastik = int.tryParse(kaosCtrl.text) ?? 0;
               int tinta = int.tryParse(tintaCtrl.text) ?? 0;
               int screen = int.tryParse(screenCtrl.text) ?? 0;
               int qty = int.tryParse(qtyCtrl.text) ?? 0;
               int margin = int.tryParse(marginCtrl.text) ?? 0;
 
               if (qty > 0) {
-                double totalBiaya = (kaos * qty) + tinta + screen;
+                int totalBiaya = (plastik * qty) + tinta + screen;
                 hppPerPcs = (totalBiaya / qty).round();
                 saranHargaJual = (hppPerPcs * (1 + (margin / 100))).round();
               } else {

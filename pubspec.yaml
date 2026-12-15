@@ -1,7 +1,7 @@
-name: Sablon Paid
-description: Aplikasi Android pembukuan usaha sablon lengkap dengan kalkulator HPP dan cetak nota PDF.
+name: Sablon-Paid
+description: Aplikasi Android pembukuan usaha sablon plastik dengan background gambar dari galeri HP, penyimpanan pengaturan di SQLite, splash screen nfy STUDIO, edit/hapus transaksi, kalkulator HPP, dan cetak nota PDF.
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.6.0+7
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -14,6 +14,7 @@ dependencies:
   intl: ^0.19.0
   pdf: ^3.11.1
   printing: ^5.13.3
+  image_picker: ^1.1.2
 
 dev_dependencies:
   flutter_test:

@@ -168,11 +168,11 @@ class _SablonAppState extends State<SablonApp> {
     await DatabaseHelper.instance.simpanPengaturan('tema_background', temaBaru.name);
   }
 
-  Future<void> _gantiGambarBackground(String? pathBaru) async {
+  void _gantiGambarBackground(String? pathBaru) {
     setState(() {
       _pathGambarBackground = pathBaru;
     });
-    await DatabaseHelper.instance
+    DatabaseHelper.instance
         .simpanPengaturan('gambar_background', pathBaru ?? '');
   }
 
@@ -552,7 +552,7 @@ class _HomePageState extends State<HomePage> {
         final savedPath = p.join(appDir, fileName);
         await File(pickedFile.path).copy(savedPath);
 
-        await widget.onGambarBackgroundChanged(savedPath);
+        widget.onGambarBackgroundChanged(savedPath);
         setModalState(() {});
       }
     } catch (e) {
@@ -626,7 +626,7 @@ class _HomePageState extends State<HomePage> {
                                 const SizedBox(width: 8),
                                 TextButton.icon(
                                   onPressed: () async {
-                                    await widget.onGambarBackgroundChanged(null);
+                                    widget.onGambarBackgroundChanged(null);
                                     setModalState(() {});
                                   },
                                   icon: const Icon(Icons.delete_outline,

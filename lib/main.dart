@@ -84,12 +84,12 @@ class DatabaseHelper {
     return await db.insert('pengeluaran', row);
   }
 
-  Future<List>> getPesanan() async {
+  Future<List<Map<String, dynamic>>> getPesanan() async {
     final db = await instance.database;
     return await db.query('pesanan', orderBy: 'id DESC');
   }
 
-  Future<List>> getPengeluaran() async {
+  Future<List<Map<String, dynamic>>> getPengeluaran() async {
     final db = await instance.database;
     return await db.query('pengeluaran', orderBy: 'id DESC');
   }
@@ -134,8 +134,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  List> _listPesanan = [];
-  List> _listPengeluaran = [];
+  List<Map<String, dynamic>> _listPesanan = [];
+  List<Map<String, dynamic>> _listPengeluaran = [];
 
   int totalUangMasuk = 0;
   int totalPiutang = 0;

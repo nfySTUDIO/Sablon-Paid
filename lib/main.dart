@@ -325,7 +325,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'nfy STUDIO',
+                    'nfy STUDIO Gemini github',
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
@@ -445,12 +445,12 @@ class DatabaseHelper {
     return await db.insert('pengeluaran', row);
   }
 
-  Future<List>> getPesanan() async {
+  Future<List<Map<String, dynamic>>> getPesanan() async {
     final db = await instance.database;
     return await db.query('pesanan', orderBy: 'id DESC');
   }
 
-  Future<List>> getPengeluaran() async {
+  Future<List<Map<String, dynamic>>> getPengeluaran() async {
     final db = await instance.database;
     return await db.query('pengeluaran', orderBy: 'id DESC');
   }
@@ -508,8 +508,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  List> _listPesanan = [];
-  List> _listPengeluaran = [];
+  List<Map<String, dynamic>> _listPesanan = [];
+  List<Map<String, dynamic>> _listPengeluaran = [];
 
   int _halamanAktif = 0; // 0 = Dashboard Menu, 1 = Kelola Order, 2 = Pembayaran/Bayar DP
   int _tabKelola = 0; // 0 = Order Sablon, 1 = Belanja/Biaya
@@ -1269,6 +1269,7 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Baris Ringkasan Kas ala total penjualan di gambar
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
@@ -1316,6 +1317,8 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           const SizedBox(height: 18),
+
+          // Grid 3 kolom x 2 baris seperti gambar referensi
           GridView.count(
             crossAxisCount: 3,
             shrinkWrap: true,
@@ -1377,7 +1380,10 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
+
           const SizedBox(height: 22),
+
+          // Tombol lebar abu-abu & pink seperti bagian bawah gambar
           OutlinedButton(
             style: OutlinedButton.styleFrom(
               backgroundColor: const Color(0xFF9EA0A5),
@@ -1457,6 +1463,7 @@ class _HomePageState extends State<HomePage> {
   Widget _buildKelolaOrderPage(TemaConfig cfg, bool hasCustomBg) {
     return Column(
       children: [
+        // Dua tombol tab berdampingan seperti gambar tengah ("Produk" | "Kategori")
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
           child: Row(

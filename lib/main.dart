@@ -1515,7 +1515,6 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Baris Ringkasan Kas ala total penjualan di gambar
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
@@ -1563,8 +1562,6 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           const SizedBox(height: 18),
-
-          // Grid 3 kolom x 2 baris seperti gambar referensi
           GridView.count(
             crossAxisCount: 3,
             shrinkWrap: true,
@@ -1626,10 +1623,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
-
           const SizedBox(height: 22),
-
-          // Tombol lebar abu-abu & pink seperti bagian bawah gambar
           OutlinedButton(
             style: OutlinedButton.styleFrom(
               backgroundColor: const Color(0xFF9EA0A5),
@@ -1709,7 +1703,6 @@ class _HomePageState extends State<HomePage> {
   Widget _buildKelolaOrderPage(TemaConfig cfg, bool hasCustomBg) {
     return Column(
       children: [
-        // Dua tombol tab berdampingan seperti gambar tengah ("Produk" | "Kategori")
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
           child: Row(

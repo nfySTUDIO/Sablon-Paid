@@ -445,11 +445,6 @@ class DatabaseHelper {
     return await db.insert('pengeluaran', row);
   }
 
-  Future<List>> getPesanan() async {
-    final db = await instance.database;
-    return await db.query('pesanan', orderBy: 'id DESC');
-  }
-
   Future<List>> getPengeluaran() async {
     final db = await instance.database;
     return await db.query('pengeluaran', orderBy: 'id DESC');

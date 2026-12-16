@@ -15,8 +15,8 @@ void main() async {
 }
 
 enum TemaBackground {
+  unguModern,
   pinkSoft,
-  indigoTerang,
   unguGelap,
   gelapArang,
   hijauMint,
@@ -26,107 +26,107 @@ class TemaConfig {
   final String judul;
   final String deskripsi;
   final Brightness brightness;
-  final Color seedColor;
-  final Color appBarColor;
+  final Color primaryColor;
+  final Color secondaryGradientColor;
   final Color appBarTextColor;
   final Color scaffoldBgColor;
-  final Color summaryBgColor;
+  final Color surfaceSoftColor;
   final Color cardBgColor;
   final Color textPrimaryColor;
   final Color textSecondaryColor;
-  final Color dividerColor;
+  final Color borderColor;
 
   const TemaConfig({
     required this.judul,
     required this.deskripsi,
     required this.brightness,
-    required this.seedColor,
-    required this.appBarColor,
+    required this.primaryColor,
+    required this.secondaryGradientColor,
     required this.appBarTextColor,
     required this.scaffoldBgColor,
-    required this.summaryBgColor,
+    required this.surfaceSoftColor,
     required this.cardBgColor,
     required this.textPrimaryColor,
     required this.textSecondaryColor,
-    required this.dividerColor,
+    required this.borderColor,
   });
 
   static TemaConfig dariPilihan(TemaBackground pilihan) {
     switch (pilihan) {
+      case TemaBackground.unguModern:
+        return const TemaConfig(
+          judul: 'Ungu Modern (Task UI Style)',
+          deskripsi: 'Latar putih bersih dengan kartu gradien ungu violet & sudut membulat',
+          brightness: Brightness.light,
+          primaryColor: Color(0xFF5B43E9),
+          secondaryGradientColor: Color(0xFF7D67FF),
+          appBarTextColor: Colors.white,
+          scaffoldBgColor: Color(0xFFF7F8FC),
+          surfaceSoftColor: Color(0xFFEDEAFE),
+          cardBgColor: Colors.white,
+          textPrimaryColor: Color(0xFF1F2133),
+          textSecondaryColor: Color(0xFF7E8299),
+          borderColor: Color(0xFFE7E8F2),
+        );
       case TemaBackground.pinkSoft:
         return const TemaConfig(
-          judul: 'Pink Soft (POS Style)',
-          deskripsi: 'Tampilan bersih putih dengan aksen pink lembut ala kasir/POS',
+          judul: 'Pink Soft',
+          deskripsi: 'Tampilan bersih dengan aksen pink lembut',
           brightness: Brightness.light,
-          seedColor: Color(0xFFE5849E),
-          appBarColor: Color(0xFFE5849E),
+          primaryColor: Color(0xFFE5849E),
+          secondaryGradientColor: Color(0xFFF2A4B9),
           appBarTextColor: Colors.white,
-          scaffoldBgColor: Colors.white,
-          summaryBgColor: Color(0xFFFFF4F7),
+          scaffoldBgColor: Color(0xFFFFF9FB),
+          surfaceSoftColor: Color(0xFFFFEDF2),
           cardBgColor: Colors.white,
           textPrimaryColor: Color(0xFF2B2B2B),
           textSecondaryColor: Color(0xFF7A7A7A),
-          dividerColor: Color(0xFFF2C6D2),
+          borderColor: Color(0xFFF2C6D2),
         );
       case TemaBackground.unguGelap:
         return const TemaConfig(
           judul: 'Ungu Gelap',
           deskripsi: 'Latar belakang gelap dengan aksen ungu modern',
           brightness: Brightness.dark,
-          seedColor: Colors.deepPurple,
-          appBarColor: Color(0xFF24143B),
+          primaryColor: Color(0xFF7B61FF),
+          secondaryGradientColor: Color(0xFF5239D6),
           appBarTextColor: Colors.white,
           scaffoldBgColor: Color(0xFF120B1E),
-          summaryBgColor: Color(0xFF1E1330),
-          cardBgColor: Color(0xFF231638),
+          surfaceSoftColor: Color(0xFF24173B),
+          cardBgColor: Color(0xFF1D1330),
           textPrimaryColor: Color(0xFFF3ECFF),
           textSecondaryColor: Color(0xFFB9A8D9),
-          dividerColor: Color(0xFF3A2759),
+          borderColor: Color(0xFF3A2759),
         );
       case TemaBackground.gelapArang:
         return const TemaConfig(
           judul: 'Gelap Arang',
-          deskripsi: 'Latar belakang gelap netral untuk penggunaan malam hari',
+          deskripsi: 'Latar belakang gelap netral untuk malam hari',
           brightness: Brightness.dark,
-          seedColor: Colors.indigo,
-          appBarColor: Color(0xFF1B1E26),
+          primaryColor: Color(0xFF5B43E9),
+          secondaryGradientColor: Color(0xFF4330B8),
           appBarTextColor: Colors.white,
           scaffoldBgColor: Color(0xFF101216),
-          summaryBgColor: Color(0xFF181B22),
-          cardBgColor: Color(0xFF1E222B),
+          surfaceSoftColor: Color(0xFF1E222B),
+          cardBgColor: Color(0xFF181B22),
           textPrimaryColor: Color(0xFFF1F3F5),
           textSecondaryColor: Color(0xFFADB5BD),
-          dividerColor: Color(0xFF2C313C),
+          borderColor: Color(0xFF2C313C),
         );
       case TemaBackground.hijauMint:
         return const TemaConfig(
           judul: 'Hijau Mint',
-          deskripsi: 'Latar belakang cerah bernuansa hijau segar',
+          deskripsi: 'Nuansa hijau segar dan bersih',
           brightness: Brightness.light,
-          seedColor: Colors.teal,
-          appBarColor: Color(0xFF00695C),
+          primaryColor: Color(0xFF00796B),
+          secondaryGradientColor: Color(0xFF26A69A),
           appBarTextColor: Colors.white,
           scaffoldBgColor: Color(0xFFF1F8F6),
-          summaryBgColor: Color(0xFFE0F2F1),
+          surfaceSoftColor: Color(0xFFE0F2F1),
           cardBgColor: Colors.white,
           textPrimaryColor: Color(0xFF102A27),
           textSecondaryColor: Color(0xFF4A6B66),
-          dividerColor: Color(0xFFB2DFDB),
-        );
-      case TemaBackground.indigoTerang:
-        return TemaConfig(
-          judul: 'Indigo Terang',
-          deskripsi: 'Tema bawaan cerah dengan aksen indigo',
-          brightness: Brightness.light,
-          seedColor: Colors.indigo,
-          appBarColor: Colors.indigo,
-          appBarTextColor: Colors.white,
-          scaffoldBgColor: const Color(0xFFF6F7FB),
-          summaryBgColor: Colors.indigo.shade50,
-          cardBgColor: Colors.white,
-          textPrimaryColor: const Color(0xFF1A1C24),
-          textSecondaryColor: const Color(0xFF5C6070),
-          dividerColor: const Color(0xFFDDE1EE),
+          borderColor: Color(0xFFB2DFDB),
         );
     }
   }
@@ -140,7 +140,7 @@ class SablonApp extends StatefulWidget {
 }
 
 class _SablonAppState extends State<SablonApp> {
-  TemaBackground _temaAktif = TemaBackground.pinkSoft;
+  TemaBackground _temaAktif = TemaBackground.unguModern;
   String? _pathGambarBackground;
   bool _selesaiSplash = false;
 
@@ -154,7 +154,7 @@ class _SablonAppState extends State<SablonApp> {
     final namaTema = await DatabaseHelper.instance.getPengaturan('tema_background');
     final pathBg = await DatabaseHelper.instance.getPengaturan('gambar_background');
 
-    TemaBackground temaDimuat = TemaBackground.pinkSoft;
+    TemaBackground temaDimuat = TemaBackground.unguModern;
     if (namaTema != null) {
       for (var item in TemaBackground.values) {
         if (item.name == namaTema) {
@@ -205,12 +205,12 @@ class _SablonAppState extends State<SablonApp> {
     final config = TemaConfig.dariPilihan(_temaAktif);
 
     return MaterialApp(
-      title: 'Pembukuan Sablon',
+      title: 'nfy STUDIO - Pembukuan Sablon',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: config.brightness,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: config.seedColor,
+          seedColor: config.primaryColor,
           brightness: config.brightness,
         ),
         useMaterial3: true,
@@ -282,7 +282,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
               fit: BoxFit.cover,
             ),
             Container(
-              color: cfg.scaffoldBgColor.withOpacity(0.72),
+              color: cfg.scaffoldBgColor.withOpacity(0.76),
             ),
           ],
           Center(
@@ -292,50 +292,56 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    width: 128,
-                    height: 128,
+                    width: 116,
+                    height: 116,
                     decoration: BoxDecoration(
-                      color: cfg.summaryBgColor.withOpacity(0.95),
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: cfg.appBarColor, width: 2),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          cfg.primaryColor,
+                          cfg.secondaryGradientColor,
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(28),
                       boxShadow: [
                         BoxShadow(
-                          color: cfg.appBarColor.withOpacity(0.18),
-                          blurRadius: 16,
-                          offset: const Offset(0, 6),
+                          color: cfg.primaryColor.withOpacity(0.32),
+                          blurRadius: 20,
+                          offset: const Offset(0, 10),
                         ),
                       ],
                     ),
-                    child: Column(
+                    child: const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
                           Icons.print_rounded,
-                          size: 56,
-                          color: cfg.appBarColor,
+                          size: 48,
+                          color: Colors.white,
                         ),
-                        const SizedBox(height: 6),
+                        SizedBox(height: 4),
                         Icon(
                           Icons.layers_rounded,
-                          size: 24,
-                          color: cfg.appBarColor.withOpacity(0.75),
+                          size: 20,
+                          color: Colors.white70,
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'nfy STUDIO',
+                    'nfy STUDIO - Gemini - github',
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 1.5,
+                      letterSpacing: 1.4,
                       color: cfg.textPrimaryColor,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Kas & Order Sablon Plastik',
+                    'Kas & Manajemen Order Sablon',
                     style: TextStyle(
                       fontSize: 14,
                       color: cfg.textSecondaryColor,
@@ -347,7 +353,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                     height: 26,
                     child: CircularProgressIndicator(
                       strokeWidth: 2.8,
-                      color: cfg.appBarColor,
+                      color: cfg.primaryColor,
                     ),
                   ),
                 ],
@@ -380,35 +386,17 @@ class DatabaseHelper {
       path,
       version: 1,
       onCreate: (db, version) async {
-        await db.execute('''
-          CREATE TABLE pesanan (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            pelanggan TEXT,
-            detail TEXT,
-            qty INTEGER,
-            harga_satuan INTEGER,
-            total INTEGER,
-            dp INTEGER,
-            status TEXT,
-            tanggal TEXT
-          )
-        ''');
+        await db.execute(
+          'CREATE TABLE pesanan (id INTEGER PRIMARY KEY AUTOINCREMENT, pelanggan TEXT, detail TEXT, qty INTEGER, harga_satuan INTEGER, total INTEGER, dp INTEGER, status TEXT, tanggal TEXT)',
+        );
 
-        await db.execute('''
-          CREATE TABLE pengeluaran (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            keterangan TEXT,
-            nominal INTEGER,
-            tanggal TEXT
-          )
-        ''');
+        await db.execute(
+          'CREATE TABLE pengeluaran (id INTEGER PRIMARY KEY AUTOINCREMENT, keterangan TEXT, nominal INTEGER, tanggal TEXT)',
+        );
 
-        await db.execute('''
-          CREATE TABLE pengaturan (
-            kunci TEXT PRIMARY KEY,
-            nilai TEXT
-          )
-        ''');
+        await db.execute(
+          'CREATE TABLE pengaturan (kunci TEXT PRIMARY KEY, nilai TEXT)',
+        );
       },
     );
   }
@@ -511,8 +499,17 @@ class _HomePageState extends State<HomePage> {
   List<Map<String, dynamic>> _listPesanan = [];
   List<Map<String, dynamic>> _listPengeluaran = [];
 
-  int _halamanAktif = 0; // 0 = Dashboard Menu, 1 = Kelola Order, 2 = Pembayaran/Bayar DP
-  int _tabKelola = 0; // 0 = Order Sablon, 1 = Belanja/Biaya
+  // Bottom Nav Index: 0 = Beranda, 1 = Jadwal & Order, 2 = Kalkulator HPP, 3 = Pelunasan
+  int _navIndex = 0;
+
+  // Filter pill di Beranda: 0 = Semua Order, 1 = Belum Lunas, 2 = Lunas
+  int _filterBeranda = 0;
+
+  // Sub-tab di Layar 2 (Jadwal & Order): 0 = Order Sablon, 1 = Belanja Bahan
+  int _subTabOrder = 0;
+
+  // Index tanggal aktif di strip kalender horizontal Layar 2
+  int _selectedDayOffset = 0;
 
   int totalUangMasuk = 0;
   int totalPiutang = 0;
@@ -589,6 +586,9 @@ class _HomePageState extends State<HomePage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setModalState) {
@@ -596,24 +596,35 @@ class _HomePageState extends State<HomePage> {
                 File(widget.pathGambarBackground!).existsSync();
 
             return Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(22),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Center(
+                      child: Container(
+                        width: 42,
+                        height: 4,
+                        margin: const EdgeInsets.only(bottom: 16),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade400,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ),
                     const Text(
                       'Pengaturan — Tema & Background',
                       style:
                           TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 12),
                     Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        border: Border.all(
-                            color: widget.temaConfig.dividerColor),
-                        borderRadius: BorderRadius.circular(10),
+                        border:
+                            Border.all(color: widget.temaConfig.borderColor),
+                        borderRadius: BorderRadius.circular(16),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -627,7 +638,7 @@ class _HomePageState extends State<HomePage> {
                           Text(
                             hasCustomBg
                                 ? 'Gambar galeri aktif & tersimpan otomatis'
-                                : 'Belum memakai gambar galeri (memakai warna tema)',
+                                : 'Belum memakai gambar galeri (memakai latar bersih tema)',
                             style: const TextStyle(fontSize: 12),
                           ),
                           const SizedBox(height: 10),
@@ -637,7 +648,7 @@ class _HomePageState extends State<HomePage> {
                                 child: OutlinedButton.icon(
                                   onPressed: () =>
                                       _pilihGambarDariGaleri(setModalState),
-                                  icon: const Icon(Icons.photo_library),
+                                  icon: const Icon(Icons.photo_library_outlined),
                                   label: const Text('Pilih dari Galeri'),
                                 ),
                               ),
@@ -659,18 +670,19 @@ class _HomePageState extends State<HomePage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
                     const Text(
                       'Tema Warna & Aksen:',
                       style:
                           TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     ...TemaBackground.values.map((tema) {
                       final itemConfig = TemaConfig.dariPilihan(tema);
                       return RadioListTile<TemaBackground>(
                         value: tema,
                         groupValue: pilihanSementara,
+                        activeColor: widget.temaConfig.primaryColor,
                         title: Text(itemConfig.judul,
                             style:
                                 const TextStyle(fontWeight: FontWeight.w600)),
@@ -678,7 +690,7 @@ class _HomePageState extends State<HomePage> {
                             style: const TextStyle(fontSize: 12)),
                         secondary: CircleAvatar(
                           radius: 14,
-                          backgroundColor: itemConfig.appBarColor,
+                          backgroundColor: itemConfig.primaryColor,
                         ),
                         onChanged: (nilai) {
                           if (nilai != null) {
@@ -704,6 +716,7 @@ class _HomePageState extends State<HomePage> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text('Hapus Order'),
         content: Text(
             'Hapus order atas nama "${item['pelanggan']}" (${item['qty']} plastik(kg))? Tindakan ini tidak dapat dibatalkan.'),
@@ -732,6 +745,7 @@ class _HomePageState extends State<HomePage> {
     final yakin = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text('Hapus Pengeluaran'),
         content: Text(
             'Hapus pengeluaran "${item['keterangan']}" sebesar ${currencyFormatter.format(item['nominal'])}?'),
@@ -756,6 +770,7 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  // ==================== CETAK NOTA PDF DETAIL (A5) ====================
   Future<void> _cetakNotaPdf(Map<String, dynamic> item) async {
     final pdf = pw.Document();
     final int idOrder = (item['id'] as int?) ?? 0;
@@ -779,12 +794,12 @@ class _HomePageState extends State<HomePage> {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.stretch,
             children: [
-              // Header Kop Usaha
               pw.Container(
                 padding: const pw.EdgeInsets.all(12),
                 decoration: pw.BoxDecoration(
-                  color: PdfColors.pink50,
-                  border: pw.Border.all(color: PdfColors.pink200, width: 1),
+                  color: PdfColors.deepPurple50,
+                  border:
+                      pw.Border.all(color: PdfColors.deepPurple200, width: 1),
                   borderRadius: pw.BorderRadius.circular(6),
                 ),
                 child: pw.Row(
@@ -799,7 +814,7 @@ class _HomePageState extends State<HomePage> {
                           style: pw.TextStyle(
                             fontSize: 16,
                             fontWeight: pw.FontWeight.bold,
-                            color: PdfColors.pink800,
+                            color: PdfColors.deepPurple800,
                           ),
                         ),
                         pw.SizedBox(height: 2),
@@ -829,7 +844,7 @@ class _HomePageState extends State<HomePage> {
                           style: pw.TextStyle(
                             fontSize: 10,
                             fontWeight: pw.FontWeight.bold,
-                            color: PdfColors.pink700,
+                            color: PdfColors.deepPurple700,
                           ),
                         ),
                         pw.Text(
@@ -845,10 +860,9 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               pw.SizedBox(height: 12),
-
-              // Info Pelanggan & Status Pembayaran
               pw.Container(
-                padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                padding:
+                    const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: pw.BoxDecoration(
                   border: pw.Border.all(color: PdfColors.grey300),
                   borderRadius: pw.BorderRadius.circular(5),
@@ -875,8 +889,9 @@ class _HomePageState extends State<HomePage> {
                       decoration: pw.BoxDecoration(
                         color: isLunas ? PdfColors.green50 : PdfColors.orange50,
                         border: pw.Border.all(
-                          color:
-                              isLunas ? PdfColors.green400 : PdfColors.orange400,
+                          color: isLunas
+                              ? PdfColors.green400
+                              : PdfColors.orange400,
                         ),
                         borderRadius: pw.BorderRadius.circular(4),
                       ),
@@ -895,10 +910,9 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               pw.SizedBox(height: 12),
-
-              // Tabel Rincian Item Order
               pw.Table(
-                border: pw.TableBorder.all(color: PdfColors.grey300, width: 0.8),
+                border:
+                    pw.TableBorder.all(color: PdfColors.grey300, width: 0.8),
                 columnWidths: {
                   0: const pw.FlexColumnWidth(2.8),
                   1: const pw.FlexColumnWidth(1.1),
@@ -907,7 +921,8 @@ class _HomePageState extends State<HomePage> {
                 },
                 children: [
                   pw.TableRow(
-                    decoration: const pw.BoxDecoration(color: PdfColors.grey100),
+                    decoration:
+                        const pw.BoxDecoration(color: PdfColors.grey100),
                     children: [
                       _pdfCellHeader('Deskripsi Sablon'),
                       _pdfCellHeader('Jumlah', align: pw.TextAlign.right),
@@ -928,8 +943,6 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
               pw.SizedBox(height: 12),
-
-              // Ringkasan Tagihan, DP & Sisa
               pw.Align(
                 alignment: pw.Alignment.centerRight,
                 child: pw.Container(
@@ -942,8 +955,8 @@ class _HomePageState extends State<HomePage> {
                   ),
                   child: pw.Column(
                     children: [
-                      _pdfSummaryRow('Total Tagihan',
-                          currencyFormatter.format(total),
+                      _pdfSummaryRow(
+                          'Total Tagihan', currencyFormatter.format(total),
                           isBold: true),
                       pw.SizedBox(height: 4),
                       _pdfSummaryRow(
@@ -951,7 +964,9 @@ class _HomePageState extends State<HomePage> {
                       pw.Divider(color: PdfColors.grey400, height: 10),
                       _pdfSummaryRow(
                         'Sisa Kekurangan',
-                        sisa > 0 ? currencyFormatter.format(sisa) : 'Rp 0 (LUNAS)',
+                        sisa > 0
+                            ? currencyFormatter.format(sisa)
+                            : 'Rp 0 (LUNAS)',
                         isBold: true,
                         valueColor:
                             sisa > 0 ? PdfColors.red800 : PdfColors.green800,
@@ -961,15 +976,12 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               pw.SizedBox(height: 10),
-
-              // Catatan Transaksi
               pw.Text(
                 'Catatan: Simpan nota ini sebagai bukti transaksi & pengambilan order sablon.',
-                style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
+                style:
+                    const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
               ),
               pw.Spacer(),
-
-              // Area Tanda Tangan
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
@@ -1001,7 +1013,8 @@ class _HomePageState extends State<HomePage> {
               pw.Center(
                 child: pw.Text(
                   'Terima kasih telah mempercayakan order sablon Anda kepada nfy STUDIO.',
-                  style: const pw.TextStyle(fontSize: 9.5, color: PdfColors.grey700),
+                  style: const pw.TextStyle(
+                      fontSize: 9.5, color: PdfColors.grey700),
                 ),
               ),
             ],
@@ -1015,7 +1028,8 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  pw.Widget _pdfCellHeader(String text, {pw.TextAlign align = pw.TextAlign.left}) {
+  pw.Widget _pdfCellHeader(String text,
+      {pw.TextAlign align = pw.TextAlign.left}) {
     return pw.Padding(
       padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 6),
       child: pw.Text(
@@ -1077,270 +1091,17 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  void _showKalkulatorHppDialog() {
-    final plastikCtrl = TextEditingController();
-    final tintaCtrl = TextEditingController();
-    final screenCtrl = TextEditingController();
-    final qtyCtrl = TextEditingController(text: '10');
-    final marginCtrl = TextEditingController(text: '30');
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) {
-        int hppPerKg = 0;
-        int saranHargaJual = 0;
-
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            void hitung() {
-              int plastik = int.tryParse(plastikCtrl.text) ?? 0;
-              int tinta = int.tryParse(tintaCtrl.text) ?? 0;
-              int screen = int.tryParse(screenCtrl.text) ?? 0;
-              int qty = int.tryParse(qtyCtrl.text) ?? 0;
-              int margin = int.tryParse(marginCtrl.text) ?? 0;
-
-              if (qty > 0) {
-                int totalBiaya = (plastik * qty) + tinta + screen;
-                hppPerKg = (totalBiaya / qty).round();
-                saranHargaJual = (hppPerKg * (1 + (margin / 100))).round();
-              } else {
-                hppPerKg = 0;
-                saranHargaJual = 0;
-              }
-              setModalState(() {});
-            }
-
-            return Padding(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
-                left: 20,
-                right: 20,
-                top: 20,
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Text('Kalkulator HPP & Harga Jual Sablon',
-                        style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: qtyCtrl,
-                            keyboardType: TextInputType.number,
-                            onChanged: (_) => hitung(),
-                            decoration: const InputDecoration(
-                                labelText: 'plastik(kg)',
-                                border: OutlineInputBorder()),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextField(
-                            controller: plastikCtrl,
-                            keyboardType: TextInputType.number,
-                            onChanged: (_) => hitung(),
-                            decoration: const InputDecoration(
-                                labelText: 'Harga plastik(kg)',
-                                border: OutlineInputBorder()),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: tintaCtrl,
-                            keyboardType: TextInputType.number,
-                            onChanged: (_) => hitung(),
-                            decoration: const InputDecoration(
-                                labelText: 'Total Biaya Tinta',
-                                border: OutlineInputBorder()),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextField(
-                            controller: screenCtrl,
-                            keyboardType: TextInputType.number,
-                            onChanged: (_) => hitung(),
-                            decoration: const InputDecoration(
-                                labelText: 'Biaya Afdruk/Screen',
-                                border: OutlineInputBorder()),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: marginCtrl,
-                      keyboardType: TextInputType.number,
-                      onChanged: (_) => hitung(),
-                      decoration: const InputDecoration(
-                          labelText: 'Target Laba / Margin (%)',
-                          border: OutlineInputBorder()),
-                    ),
-                    const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: widget.temaConfig.summaryBgColor,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                              'HPP per plastik(kg): ${currencyFormatter.format(hppPerKg)}',
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold, fontSize: 15)),
-                          const SizedBox(height: 4),
-                          Text(
-                              'Saran Harga Jual / plastik(kg): ${currencyFormatter.format(saranHargaJual)}',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                  color: Colors.green.shade600)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
+  // ==================== LAYAR 3: FULLSCREEN CREATE / EDIT ORDER (GAYA REFERENSI KANAN) ====================
+  void _openCreateOrderScreen({Map<String, dynamic>? existingItem}) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (ctx) => CreateOrderScreen(
+          temaConfig: widget.temaConfig,
+          existingItem: existingItem,
+          onSaved: () {
+            _refreshData();
           },
-        );
-      },
-    );
-  }
-
-  void _showFormOrderDialog({Map<String, dynamic>? existingItem}) {
-    final isEditing = existingItem != null;
-    final pelangganCtrl =
-        TextEditingController(text: existingItem?['pelanggan']?.toString() ?? '');
-    final detailCtrl =
-        TextEditingController(text: existingItem?['detail']?.toString() ?? '');
-    final qtyCtrl =
-        TextEditingController(text: existingItem?['qty']?.toString() ?? '');
-    final hargaCtrl = TextEditingController(
-        text: existingItem?['harga_satuan']?.toString() ?? '');
-    final dpCtrl =
-        TextEditingController(text: existingItem?['dp']?.toString() ?? '');
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
-          left: 20,
-          right: 20,
-          top: 20,
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                  isEditing ? 'Edit Order Sablon' : 'Catat Order Sablon Baru',
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 12),
-              TextField(
-                controller: pelangganCtrl,
-                decoration: const InputDecoration(
-                    labelText: 'Nama Pelanggan / Komunitas',
-                    border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: detailCtrl,
-                decoration: const InputDecoration(
-                    labelText: 'Detail (Misal: Plastik HD 24cm Sablon 2 Warna)',
-                    border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: qtyCtrl,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                          labelText: 'plastik(kg)',
-                          border: OutlineInputBorder()),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: TextField(
-                      controller: hargaCtrl,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                          labelText: 'Harga / plastik(kg)',
-                          border: OutlineInputBorder()),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: dpCtrl,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                    labelText: 'Uang Muka / DP (Isi 0 jika belum bayar)',
-                    border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: widget.temaConfig.appBarColor,
-                    foregroundColor: widget.temaConfig.appBarTextColor,
-                    padding: const EdgeInsets.symmetric(vertical: 14)),
-                onPressed: () async {
-                  int qty = int.tryParse(qtyCtrl.text) ?? 0;
-                  int harga = int.tryParse(hargaCtrl.text) ?? 0;
-                  int dp = int.tryParse(dpCtrl.text) ?? 0;
-                  int total = qty * harga;
-
-                  if (pelangganCtrl.text.trim().isEmpty || total == 0) return;
-
-                  final rowData = {
-                    'pelanggan': pelangganCtrl.text.trim(),
-                    'detail': detailCtrl.text.trim(),
-                    'qty': qty,
-                    'harga_satuan': harga,
-                    'total': total,
-                    'dp': dp,
-                    'status': dp >= total ? 'Lunas' : 'Belum Lunas',
-                    'tanggal': isEditing
-                        ? existingItem['tanggal']
-                        : DateFormat('dd MMM yyyy').format(DateTime.now()),
-                  };
-
-                  if (isEditing) {
-                    await DatabaseHelper.instance
-                        .updatePesanan(existingItem['id'] as int, rowData);
-                  } else {
-                    await DatabaseHelper.instance.insertPesanan(rowData);
-                  }
-
-                  if (mounted) Navigator.pop(ctx);
-                  _refreshData();
-                },
-                child:
-                    Text(isEditing ? 'SIMPAN PERUBAHAN' : 'SIMPAN ORDER'),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -1356,12 +1117,15 @@ class _HomePageState extends State<HomePage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
-          left: 20,
-          right: 20,
-          top: 20,
+          bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
+          left: 22,
+          right: 22,
+          top: 22,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1369,30 +1133,38 @@ class _HomePageState extends State<HomePage> {
           children: [
             Text(
                 isEditing
-                    ? 'Edit Pengeluaran / Belanja Bahan'
-                    : 'Catat Pengeluaran / Belanja Bahan',
+                    ? 'Edit Belanja / Biaya Sablon'
+                    : 'Catat Belanja Bahan / Biaya',
                 style:
                     const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
             TextField(
               controller: ketCtrl,
-              decoration: const InputDecoration(
-                  labelText: 'Keterangan (Misal: Beli Tinta, Plastik Polos)',
-                  border: OutlineInputBorder()),
+              decoration: InputDecoration(
+                labelText: 'Keterangan (Misal: Beli Tinta PVC, Plastik HD)',
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+              ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             TextField(
               controller: nominalCtrl,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                  labelText: 'Nominal (Rp)', border: OutlineInputBorder()),
+              decoration: InputDecoration(
+                labelText: 'Nominal (Rp)',
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+              ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red.shade700,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14)),
+                backgroundColor: widget.temaConfig.primaryColor,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24)),
+              ),
               onPressed: () async {
                 int nominal = int.tryParse(nominalCtrl.text) ?? 0;
                 if (ketCtrl.text.trim().isEmpty || nominal == 0) return;
@@ -1416,18 +1188,14 @@ class _HomePageState extends State<HomePage> {
                 _refreshData();
               },
               child: Text(
-                  isEditing ? 'SIMPAN PERUBAHAN' : 'SIMPAN PENGELUARAN'),
+                isEditing ? 'Simpan Perubahan' : 'Simpan Pengeluaran',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         ),
       ),
     );
-  }
-
-  String _judulAppBar() {
-    if (_halamanAktif == 1) return 'Kelola Order Sablon';
-    if (_halamanAktif == 2) return 'Pembayaran / Pelunasan';
-    return 'Kas & Order Sablon';
   }
 
   @override
@@ -1439,38 +1207,6 @@ class _HomePageState extends State<HomePage> {
 
     return Scaffold(
       backgroundColor: cfg.scaffoldBgColor,
-      appBar: AppBar(
-        leading: _halamanAktif != 0
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: () => setState(() => _halamanAktif = 0),
-              )
-            : null,
-        title: Text(
-          _judulAppBar(),
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-        ),
-        backgroundColor: cfg.appBarColor,
-        foregroundColor: cfg.appBarTextColor,
-        elevation: 0,
-        actions: [
-          if (_halamanAktif == 0)
-            Container(
-              margin: const EdgeInsets.only(right: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.22),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: const Center(
-                child: Text(
-                  'nfy STUDIO',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                ),
-              ),
-            ),
-        ],
-      ),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -1480,218 +1216,378 @@ class _HomePageState extends State<HomePage> {
               fit: BoxFit.cover,
             ),
             Container(
-              color: cfg.scaffoldBgColor.withOpacity(0.75),
+              color: cfg.scaffoldBgColor.withOpacity(0.78),
             ),
           ],
-          _buildBodyContent(cfg, kasBersih, hasCustomBg),
+          SafeArea(
+            child: _buildCurrentTab(cfg, kasBersih, hasCustomBg),
+          ),
         ],
       ),
-      floatingActionButton: _halamanAktif == 1
-          ? FloatingActionButton(
-              backgroundColor: cfg.appBarColor,
-              foregroundColor: cfg.appBarTextColor,
-              onPressed: () => _tabKelola == 0
-                  ? _showFormOrderDialog()
-                  : _showFormPengeluaranDialog(),
-              child: const Icon(Icons.add, size: 28),
-            )
-          : null,
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: cfg.cardBgColor,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 16,
+              offset: const Offset(0, -4),
+            ),
+          ],
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _navIndex,
+          onTap: (idx) => setState(() => _navIndex = idx),
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: cfg.cardBgColor,
+          selectedItemColor: cfg.primaryColor,
+          unselectedItemColor: cfg.textSecondaryColor.withOpacity(0.65),
+          showSelectedLabels: false,
+          showUnselectedLabels: false,
+          elevation: 0,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined, size: 26),
+              activeIcon: Icon(Icons.home_rounded, size: 28),
+              label: 'Beranda',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.calendar_today_outlined, size: 24),
+              activeIcon: Icon(Icons.calendar_month_rounded, size: 26),
+              label: 'Order',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.calculate_outlined, size: 25),
+              activeIcon: Icon(Icons.calculate_rounded, size: 27),
+              label: 'HPP',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.account_balance_wallet_outlined, size: 25),
+              activeIcon: Icon(Icons.account_balance_wallet_rounded, size: 27),
+              label: 'Pelunasan',
+            ),
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _buildBodyContent(TemaConfig cfg, int kasBersih, bool hasCustomBg) {
-    if (_halamanAktif == 1) {
-      return _buildKelolaOrderPage(cfg, hasCustomBg);
+  Widget _buildCurrentTab(TemaConfig cfg, int kasBersih, bool hasCustomBg) {
+    switch (_navIndex) {
+      case 1:
+        return _buildScheduleOrderScreen(cfg, hasCustomBg);
+      case 2:
+        return _buildKalkulatorHppTab(cfg, hasCustomBg);
+      case 3:
+        return _buildPelunasanTab(cfg, kasBersih, hasCustomBg);
+      case 0:
+      default:
+        return _buildHomeDashboardScreen(cfg, kasBersih, hasCustomBg);
     }
-    if (_halamanAktif == 2) {
-      return _buildPembayaranPage(cfg, kasBersih, totalPiutang, hasCustomBg);
-    }
-    return _buildDashboardPosPage(cfg, kasBersih, hasCustomBg);
   }
 
-  Widget _buildDashboardPosPage(TemaConfig cfg, int kasBersih, bool hasCustomBg) {
+  // ==================== LAYAR 1: DASHBOARD MODERN (GAYA REFERENSI KIRI) ====================
+  Widget _buildHomeDashboardScreen(
+      TemaConfig cfg, int kasBersih, bool hasCustomBg) {
+    final filteredOrders = _listPesanan.where((item) {
+      int sisa = (item['total'] as int) - (item['dp'] as int);
+      if (_filterBeranda == 1) return sisa > 0;
+      if (_filterBeranda == 2) return sisa <= 0;
+      return true;
+    }).toList();
+
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: cfg.cardBgColor.withOpacity(hasCustomBg ? 0.92 : 1.0),
-              border: Border(bottom: BorderSide(color: cfg.dividerColor)),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Kas Bersih (Tunai)',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: cfg.textSecondaryColor,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text(
-                      'Piutang: ${currencyFormatter.format(totalPiutang)}',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: cfg.textSecondaryColor,
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Text(
-                      currencyFormatter.format(kasBersih),
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: cfg.textPrimaryColor,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Icon(Icons.chevron_right, color: cfg.textSecondaryColor),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 18),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.95,
+          // Top Bar: Menu / Settings di kiri & Avatar Ungu Bulat di kanan
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _posMenuTile(
-                cfg: cfg,
-                icon: Icons.inventory_2_outlined,
-                label: 'Kelola Order',
-                onTap: () => setState(() {
-                  _tabKelola = 0;
-                  _halamanAktif = 1;
-                }),
-              ),
-              _posMenuTile(
-                cfg: cfg,
-                icon: Icons.shopping_bag_outlined,
-                label: 'Belanja Bahan',
-                onTap: () => setState(() {
-                  _tabKelola = 1;
-                  _halamanAktif = 1;
-                }),
-              ),
-              _posMenuTile(
-                cfg: cfg,
-                icon: Icons.calculate_outlined,
-                label: 'Kalkulator HPP',
-                onTap: _showKalkulatorHppDialog,
-              ),
-              _posMenuTile(
-                cfg: cfg,
-                icon: Icons.payments_outlined,
-                label: 'Pelunasan',
-                onTap: () => setState(() => _halamanAktif = 2),
-              ),
-              _posMenuTile(
-                cfg: cfg,
-                icon: Icons.receipt_long_outlined,
-                label: 'Cetak Nota',
-                onTap: () {
-                  if (_listPesanan.isEmpty) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('Belum ada order sablon untuk dicetak.')),
-                    );
-                  } else {
-                    _cetakNotaPdf(_listPesanan.first);
-                  }
-                },
-              ),
-              _posMenuTile(
-                cfg: cfg,
-                icon: Icons.settings_outlined,
-                label: 'Pengaturan',
+              InkWell(
                 onTap: _showSettingsDialog,
+                borderRadius: BorderRadius.circular(14),
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: cfg.cardBgColor,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: cfg.borderColor),
+                  ),
+                  child: Icon(Icons.tune_rounded,
+                      color: cfg.textPrimaryColor, size: 22),
+                ),
+              ),
+              InkWell(
+                onTap: _showSettingsDialog,
+                borderRadius: BorderRadius.circular(24),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: cfg.primaryColor,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: cfg.primaryColor.withOpacity(0.32),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(Icons.person_rounded,
+                      color: Colors.white, size: 24),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 22),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              backgroundColor: const Color(0xFF9EA0A5),
-              foregroundColor: Colors.white,
-              side: BorderSide.none,
-              padding: const EdgeInsets.symmetric(vertical: 13),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            onPressed: () => setState(() {
-              _tabKelola = 0;
-              _halamanAktif = 1;
-            }),
-            child: const Text(
-              'Riwayat Order Sablon',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+
+          // Sapaan Besar ala "Hello, Daisy!"
+          Text(
+            'Halo, nfy STUDIO!',
+            style: TextStyle(
+              fontSize: 27,
+              fontWeight: FontWeight.w800,
+              color: cfg.textPrimaryColor,
+              letterSpacing: -0.3,
             ),
           ),
-          const SizedBox(height: 10),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: cfg.appBarColor,
-              foregroundColor: cfg.appBarTextColor,
-              elevation: 0,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            onPressed: () => _showFormOrderDialog(),
-            child: const Text(
-              'Catat Order Baru',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          const SizedBox(height: 4),
+          Text(
+            'Pantau kas & progres sablon plastik hari ini',
+            style: TextStyle(
+              fontSize: 13.5,
+              color: cfg.textSecondaryColor,
             ),
           ),
+          const SizedBox(height: 20),
+
+          // Filter Pills ("Semua Order", "Belum Lunas", "Lunas")
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _buildFilterPill(cfg, 'Semua Order', 0),
+                const SizedBox(width: 10),
+                _buildFilterPill(cfg, 'Belum Lunas', 1),
+                const SizedBox(width: 10),
+                _buildFilterPill(cfg, 'Lunas', 2),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          // Kartu Gradien Ungu Horizontal (Carousel seperti Project 1 / Project 2)
+          SizedBox(
+            height: 185,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              children: [
+                _buildGradientHighlightCard(
+                  cfg: cfg,
+                  badgeText: 'Kas Studio',
+                  icon: Icons.account_balance_wallet_rounded,
+                  title: 'Kas Bersih\n${currencyFormatter.format(kasBersih)}',
+                  footer:
+                      'Masuk: ${currencyFormatter.format(totalUangMasuk)}',
+                  isPrimary: true,
+                  onTap: () => setState(() => _navIndex = 1),
+                ),
+                const SizedBox(width: 14),
+                _buildGradientHighlightCard(
+                  cfg: cfg,
+                  badgeText: 'Tagihan',
+                  icon: Icons.pending_actions_rounded,
+                  title:
+                      'Piutang Order\n${currencyFormatter.format(totalPiutang)}',
+                  footer: 'Ketuk untuk pelunasan',
+                  isPrimary: false,
+                  onTap: () => setState(() => _navIndex = 3),
+                ),
+                const SizedBox(width: 14),
+                _buildGradientHighlightCard(
+                  cfg: cfg,
+                  badgeText: 'Belanja',
+                  icon: Icons.shopping_bag_rounded,
+                  title:
+                      'Biaya Bahan\n${currencyFormatter.format(totalPengeluaran)}',
+                  footer: 'Catat tinta & plastik',
+                  isPrimary: true,
+                  onTap: () {
+                    setState(() {
+                      _subTabOrder = 1;
+                      _navIndex = 1;
+                    });
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          // Header Bagian Bawah ("Progres Order" + Tombol + Order)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Progres Order',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: cfg.textPrimaryColor,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => _openCreateOrderScreen(),
+                icon: Icon(Icons.add_circle_rounded,
+                    color: cfg.primaryColor, size: 20),
+                label: Text(
+                  'Order Baru',
+                  style: TextStyle(
+                    color: cfg.primaryColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+
+          if (filteredOrders.isEmpty)
+            Container(
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                color: cfg.cardBgColor.withOpacity(hasCustomBg ? 0.94 : 1.0),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: cfg.borderColor),
+              ),
+              child: Center(
+                child: Text(
+                  'Belum ada data order pada filter ini.',
+                  style: TextStyle(color: cfg.textSecondaryColor),
+                ),
+              ),
+            )
+          else
+            ...filteredOrders.take(6).map((item) => _buildModernOrderTile(
+                  cfg: cfg,
+                  item: item,
+                  hasCustomBg: hasCustomBg,
+                )),
         ],
       ),
     );
   }
 
-  Widget _posMenuTile({
+  Widget _buildFilterPill(TemaConfig cfg, String label, int index) {
+    final active = _filterBeranda == index;
+    return InkWell(
+      onTap: () => setState(() => _filterBeranda = index),
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        decoration: BoxDecoration(
+          color: active ? cfg.cardBgColor : cfg.surfaceSoftColor.withOpacity(0.55),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: active
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ]
+              : null,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+            color: active ? cfg.textPrimaryColor : cfg.textSecondaryColor,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGradientHighlightCard({
     required TemaConfig cfg,
+    required String badgeText,
     required IconData icon,
-    required String label,
+    required String title,
+    required String footer,
+    required bool isPrimary,
     required VoidCallback onTap,
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(24),
       child: Container(
+        width: 195,
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: cfg.cardBgColor,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: cfg.dividerColor, width: 1.2),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isPrimary
+                ? [cfg.primaryColor, cfg.secondaryGradientColor]
+                : [
+                    cfg.primaryColor.withOpacity(0.75),
+                    cfg.secondaryGradientColor.withOpacity(0.68),
+                  ],
+          ),
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: cfg.primaryColor.withOpacity(0.24),
+              blurRadius: 14,
+              offset: const Offset(0, 7),
+            ),
+          ],
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Icon(icon, size: 32, color: cfg.appBarColor),
-            const SizedBox(height: 8),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(icon, color: Colors.white, size: 18),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  badgeText,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
             Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: cfg.textSecondaryColor,
+              title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16.5,
+                fontWeight: FontWeight.w800,
+                height: 1.25,
+              ),
+            ),
+            Text(
+              footer,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 11.5,
               ),
             ),
           ],
@@ -1700,177 +1596,230 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildKelolaOrderPage(TemaConfig cfg, bool hasCustomBg) {
+  // ==================== LAYAR 2: JADWAL & DAFTAR ORDER (GAYA REFERENSI TENGAH) ====================
+  Widget _buildScheduleOrderScreen(TemaConfig cfg, bool hasCustomBg) {
+    final now = DateTime.now();
+    final monthTitle = DateFormat('MMM, yyyy').format(now);
+
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
-          child: Row(
-            children: [
-              Expanded(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        _tabKelola == 0 ? cfg.appBarColor : cfg.cardBgColor,
-                    foregroundColor: _tabKelola == 0
-                        ? cfg.appBarTextColor
-                        : cfg.textSecondaryColor,
-                    elevation: 0,
-                    side: BorderSide(color: cfg.dividerColor),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6)),
-                  ),
-                  onPressed: () => setState(() => _tabKelola = 0),
-                  child: const Text('Order Sablon'),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        _tabKelola == 1 ? cfg.appBarColor : cfg.cardBgColor,
-                    foregroundColor: _tabKelola == 1
-                        ? cfg.appBarTextColor
-                        : cfg.textSecondaryColor,
-                    elevation: 0,
-                    side: BorderSide(color: cfg.dividerColor),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6)),
-                  ),
-                  onPressed: () => setState(() => _tabKelola = 1),
-                  child: const Text('Belanja / Biaya'),
-                ),
+        // Header putih atas dengan Bulan/Tahun & Tombol Pill "+ Order Baru"
+        Container(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
+          decoration: BoxDecoration(
+            color: cfg.cardBgColor.withOpacity(hasCustomBg ? 0.94 : 1.0),
+            borderRadius:
+                const BorderRadius.vertical(bottom: Radius.circular(28)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.03),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-        ),
-        Expanded(
-          child: _tabKelola == 0
-              ? ListView.builder(
-                  padding: const EdgeInsets.only(bottom: 80),
-                  itemCount: _listPesanan.length,
-                  itemBuilder: (context, index) {
-                    final item = _listPesanan[index];
-                    int sisa = (item['total'] as int) - (item['dp'] as int);
-                    bool isLunas = item['status'] == 'Lunas';
-
-                    return Container(
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: cfg.cardBgColor
-                            .withOpacity(hasCustomBg ? 0.94 : 1.0),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: cfg.dividerColor),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    monthTitle,
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      color: cfg.textPrimaryColor,
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: cfg.primaryColor,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 11),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(22),
                       ),
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: cfg.appBarColor.withOpacity(0.18),
-                          child: Text(
-                            '${item['qty']}',
-                            style: TextStyle(
-                                color: cfg.appBarColor,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13),
-                          ),
+                    ),
+                    onPressed: () => _subTabOrder == 0
+                        ? _openCreateOrderScreen()
+                        : _showFormPengeluaranDialog(),
+                    icon: const Icon(Icons.add, size: 18),
+                    label: Text(
+                      _subTabOrder == 0 ? 'Order Baru' : 'Belanja Baru',
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w700, fontSize: 13),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Strip Pemilih Tanggal Horizontal seperti di gambar tengah
+              SizedBox(
+                height: 68,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 7,
+                  separatorBuilder: (_, __) => const SizedBox(width: 10),
+                  itemBuilder: (context, idx) {
+                    final date = now.add(Duration(days: idx - 1));
+                    final isSelected = _selectedDayOffset == idx;
+                    return InkWell(
+                      onTap: () => setState(() => _selectedDayOffset = idx),
+                      borderRadius: BorderRadius.circular(18),
+                      child: Container(
+                        width: 52,
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? cfg.primaryColor
+                              : cfg.scaffoldBgColor,
+                          borderRadius: BorderRadius.circular(18),
                         ),
-                        title: Text(
-                          '${item['pelanggan']} • ${currencyFormatter.format(item['total'])}',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: cfg.textPrimaryColor),
-                        ),
-                        subtitle: Text(
-                          isLunas
-                              ? '${item['detail']} • LUNAS'
-                              : '${item['detail']} • Kurang ${currencyFormatter.format(sisa)}',
-                          style: TextStyle(
-                              fontSize: 12,
-                              color: isLunas
-                                  ? cfg.textSecondaryColor
-                                  : Colors.red.shade600),
-                        ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            IconButton(
-                              tooltip: 'Cetak Nota PDF',
-                              icon: Icon(Icons.print,
-                                  size: 20, color: cfg.appBarColor),
-                              onPressed: () => _cetakNotaPdf(item),
+                            Text(
+                              DateFormat('dd').format(date),
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                                color: isSelected
+                                    ? Colors.white
+                                    : cfg.textPrimaryColor,
+                              ),
                             ),
-                            IconButton(
-                              tooltip: 'Edit Order',
-                              icon: const Icon(Icons.edit_outlined,
-                                  size: 20, color: Colors.amber),
-                              onPressed: () =>
-                                  _showFormOrderDialog(existingItem: item),
-                            ),
-                            IconButton(
-                              tooltip: 'Hapus Order',
-                              icon: const Icon(Icons.delete_outline,
-                                  size: 20, color: Colors.red),
-                              onPressed: () => _konfirmasiHapusOrder(item),
+                            const SizedBox(height: 3),
+                            Text(
+                              DateFormat('EEE').format(date),
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: isSelected
+                                    ? Colors.white70
+                                    : cfg.textSecondaryColor,
+                              ),
                             ),
                           ],
                         ),
                       ),
                     );
                   },
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        // Sub-Tab Switcher: Order Sablon vs Belanja Bahan
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                _subTabOrder == 0 ? 'Daftar Order' : 'Belanja & Biaya',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: cfg.textPrimaryColor,
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: cfg.surfaceSoftColor,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  children: [
+                    _miniSwitchChip(cfg, 'Order', 0),
+                    _miniSwitchChip(cfg, 'Belanja', 1),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        // Daftar Kartu Item Putih Membulat
+        Expanded(
+          child: _subTabOrder == 0
+              ? ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                  itemCount: _listPesanan.length,
+                  itemBuilder: (context, index) {
+                    return _buildModernOrderTile(
+                      cfg: cfg,
+                      item: _listPesanan[index],
+                      hasCustomBg: hasCustomBg,
+                    );
+                  },
                 )
               : ListView.builder(
-                  padding: const EdgeInsets.only(bottom: 80),
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                   itemCount: _listPengeluaran.length,
                   itemBuilder: (context, index) {
                     final item = _listPengeluaran[index];
                     return Container(
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 5),
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 12),
                       decoration: BoxDecoration(
                         color: cfg.cardBgColor
                             .withOpacity(hasCustomBg ? 0.94 : 1.0),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: cfg.dividerColor),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: cfg.borderColor),
                       ),
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: Colors.red.withOpacity(0.12),
-                          child: const Icon(Icons.shopping_bag_outlined,
-                              color: Colors.red, size: 20),
-                        ),
-                        title: Text(
-                          item['keterangan'],
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: cfg.textPrimaryColor),
-                        ),
-                        subtitle: Text(
-                          '${item['tanggal']} • - ${currencyFormatter.format(item['nominal'])}',
-                          style: TextStyle(
-                              fontSize: 12, color: cfg.textSecondaryColor),
-                        ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              tooltip: 'Edit Pengeluaran',
-                              icon: const Icon(Icons.edit_outlined,
-                                  size: 20, color: Colors.amber),
-                              onPressed: () => _showFormPengeluaranDialog(
-                                  existingItem: item),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: Colors.red.withOpacity(0.12),
+                              borderRadius: BorderRadius.circular(14),
                             ),
-                            IconButton(
-                              tooltip: 'Hapus Pengeluaran',
-                              icon: const Icon(Icons.delete_outline,
-                                  size: 20, color: Colors.red),
-                              onPressed: () =>
-                                  _konfirmasiHapusPengeluaran(item),
+                            child: const Icon(Icons.shopping_bag_rounded,
+                                color: Colors.red, size: 22),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item['keterangan'],
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 14.5,
+                                    color: cfg.textPrimaryColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${item['tanggal']} • - ${currencyFormatter.format(item['nominal'])}',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: cfg.textSecondaryColor,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.edit_outlined,
+                                size: 20, color: Colors.amber),
+                            onPressed: () =>
+                                _showFormPengeluaranDialog(existingItem: item),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline,
+                                size: 20, color: Colors.red),
+                            onPressed: () => _konfirmasiHapusPengeluaran(item),
+                          ),
+                        ],
                       ),
                     );
                   },
@@ -1880,59 +1829,201 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildPembayaranPage(
-      TemaConfig cfg, int kasBersih, int piutang, bool hasCustomBg) {
+  Widget _miniSwitchChip(TemaConfig cfg, String label, int idx) {
+    final selected = _subTabOrder == idx;
+    return InkWell(
+      onTap: () => setState(() => _subTabOrder = idx),
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: selected ? cfg.primaryColor : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: selected ? Colors.white : cfg.textSecondaryColor,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildModernOrderTile({
+    required TemaConfig cfg,
+    required Map<String, dynamic> item,
+    required bool hasCustomBg,
+  }) {
+    int sisa = (item['total'] as int) - (item['dp'] as int);
+    bool isLunas = sisa <= 0 || item['status'] == 'Lunas';
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: cfg.cardBgColor.withOpacity(hasCustomBg ? 0.94 : 1.0),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: cfg.borderColor),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: cfg.primaryColor,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${item['qty']}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                  ),
+                ),
+                const Text(
+                  'kg',
+                  style: TextStyle(color: Colors.white70, fontSize: 10),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item['pelanggan'],
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5,
+                    color: cfg.textPrimaryColor,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  isLunas
+                      ? '${currencyFormatter.format(item['total'])} • LUNAS'
+                      : '${currencyFormatter.format(item['total'])} • Kurang ${currencyFormatter.format(sisa)}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: isLunas
+                        ? cfg.textSecondaryColor
+                        : Colors.red.shade600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Cetak Nota PDF',
+            icon: Icon(Icons.print_rounded, size: 20, color: cfg.primaryColor),
+            onPressed: () => _cetakNotaPdf(item),
+          ),
+          IconButton(
+            tooltip: 'Edit Order',
+            icon: const Icon(Icons.edit_outlined, size: 20, color: Colors.amber),
+            onPressed: () => _openCreateOrderScreen(existingItem: item),
+          ),
+          IconButton(
+            tooltip: 'Hapus Order',
+            icon: const Icon(Icons.delete_outline, size: 20, color: Colors.red),
+            onPressed: () => _konfirmasiHapusOrder(item),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ==================== TAB 3: KALKULATOR HPP ====================
+  Widget _buildKalkulatorHppTab(TemaConfig cfg, bool hasCustomBg) {
+    return _KalkulatorHppView(
+      temaConfig: cfg,
+      currencyFormatter: currencyFormatter,
+      hasCustomBg: hasCustomBg,
+    );
+  }
+
+  // ==================== TAB 4: PELUNASAN PIUTANG ====================
+  Widget _buildPelunasanTab(TemaConfig cfg, int kasBersih, bool hasCustomBg) {
     final belumLunas = _listPesanan
         .where((item) => (item['total'] as int) > (item['dp'] as int))
         .toList();
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       children: [
+        Text(
+          'Pelunasan Tagihan',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
+            color: cfg.textPrimaryColor,
+          ),
+        ),
+        const SizedBox(height: 16),
         Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: cfg.cardBgColor.withOpacity(hasCustomBg ? 0.94 : 1.0),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: cfg.dividerColor, width: 1.5),
+            gradient: LinearGradient(
+              colors: [cfg.primaryColor, cfg.secondaryGradientColor],
+            ),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Total Piutang Belum Lunas',
-                  style: TextStyle(color: cfg.textSecondaryColor, fontSize: 13)),
-              const SizedBox(height: 4),
+              const Text('Total Piutang Belum Lunas',
+                  style: TextStyle(color: Colors.white70, fontSize: 13)),
+              const SizedBox(height: 6),
               Text(
-                currencyFormatter.format(piutang),
-                style: TextStyle(
-                  color: cfg.appBarColor,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                currencyFormatter.format(totalPiutang),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Kas Masuk: ${currencyFormatter.format(totalUangMasuk)} • Kas Bersih: ${currencyFormatter.format(kasBersih)}',
-                style: TextStyle(color: cfg.textSecondaryColor, fontSize: 12),
+                'Kas Bersih Saat Ini: ${currencyFormatter.format(kasBersih)}',
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 20),
         Text(
-          'Daftar Order Menunggu Pelunasan (${belumLunas.length})',
+          'Menunggu Pelunasan (${belumLunas.length})',
           style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 14,
-              color: cfg.textPrimaryColor),
+            fontWeight: FontWeight.w700,
+            fontSize: 16,
+            color: cfg.textPrimaryColor,
+          ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         if (belumLunas.isEmpty)
           Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
               color: cfg.cardBgColor,
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: cfg.dividerColor),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: cfg.borderColor),
             ),
             child: const Center(child: Text('Semua order sudah lunas.')),
           )
@@ -1940,20 +2031,25 @@ class _HomePageState extends State<HomePage> {
           ...belumLunas.map((item) {
             int sisa = (item['total'] as int) - (item['dp'] as int);
             return Container(
-              margin: const EdgeInsets.only(bottom: 10),
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: cfg.cardBgColor.withOpacity(hasCustomBg ? 0.94 : 1.0),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: cfg.dividerColor),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: cfg.borderColor),
               ),
               child: ListTile(
+                contentPadding: EdgeInsets.zero,
                 title: Text(item['pelanggan'],
                     style: const TextStyle(fontWeight: FontWeight.bold)),
-                subtitle: Text('Sisa tagihan: ${currencyFormatter.format(sisa)}'),
+                subtitle:
+                    Text('Sisa tagihan: ${currencyFormatter.format(sisa)}'),
                 trailing: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: cfg.appBarColor,
-                    foregroundColor: cfg.appBarTextColor,
+                    backgroundColor: cfg.primaryColor,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18)),
                   ),
                   onPressed: () async {
                     await DatabaseHelper.instance
@@ -1966,6 +2062,484 @@ class _HomePageState extends State<HomePage> {
             );
           }),
       ],
+    );
+  }
+}
+
+// ==================== WIDGET KALKULATOR HPP ====================
+class _KalkulatorHppView extends StatefulWidget {
+  final TemaConfig temaConfig;
+  final NumberFormat currencyFormatter;
+  final bool hasCustomBg;
+
+  const _KalkulatorHppView({
+    required this.temaConfig,
+    required this.currencyFormatter,
+    required this.hasCustomBg,
+  });
+
+  @override
+  State<_KalkulatorHppView> createState() => _KalkulatorHppViewState();
+}
+
+class _KalkulatorHppViewState extends State<_KalkulatorHppView> {
+  final plastikCtrl = TextEditingController();
+  final tintaCtrl = TextEditingController();
+  final screenCtrl = TextEditingController();
+  final qtyCtrl = TextEditingController(text: '10');
+  final marginCtrl = TextEditingController(text: '30');
+
+  int hppPerKg = 0;
+  int saranHargaJual = 0;
+
+  void _hitung() {
+    int plastik = int.tryParse(plastikCtrl.text) ?? 0;
+    int tinta = int.tryParse(tintaCtrl.text) ?? 0;
+    int screen = int.tryParse(screenCtrl.text) ?? 0;
+    int qty = int.tryParse(qtyCtrl.text) ?? 0;
+    int margin = int.tryParse(marginCtrl.text) ?? 0;
+
+    setState(() {
+      if (qty > 0) {
+        int totalBiaya = (plastik * qty) + tinta + screen;
+        hppPerKg = (totalBiaya / qty).round();
+        saranHargaJual = (hppPerKg * (1 + (margin / 100))).round();
+      } else {
+        hppPerKg = 0;
+        saranHargaJual = 0;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cfg = widget.temaConfig;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Kalkulator HPP Sablon',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: cfg.textPrimaryColor,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: cfg.cardBgColor.withOpacity(widget.hasCustomBg ? 0.94 : 1),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: cfg.borderColor),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: qtyCtrl,
+                        keyboardType: TextInputType.number,
+                        onChanged: (_) => _hitung(),
+                        decoration: InputDecoration(
+                          labelText: 'plastik(kg)',
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: TextField(
+                        controller: plastikCtrl,
+                        keyboardType: TextInputType.number,
+                        onChanged: (_) => _hitung(),
+                        decoration: InputDecoration(
+                          labelText: 'Harga plastik(kg)',
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14)),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: tintaCtrl,
+                        keyboardType: TextInputType.number,
+                        onChanged: (_) => _hitung(),
+                        decoration: InputDecoration(
+                          labelText: 'Total Biaya Tinta',
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: TextField(
+                        controller: screenCtrl,
+                        keyboardType: TextInputType.number,
+                        onChanged: (_) => _hitung(),
+                        decoration: InputDecoration(
+                          labelText: 'Biaya Afdruk/Screen',
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14)),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: marginCtrl,
+                  keyboardType: TextInputType.number,
+                  onChanged: (_) => _hitung(),
+                  decoration: InputDecoration(
+                    labelText: 'Target Laba / Margin (%)',
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [cfg.primaryColor, cfg.secondaryGradientColor],
+              ),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'HPP per plastik(kg): ${widget.currencyFormatter.format(hppPerKg)}',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Saran Harga Jual / plastik(kg): ${widget.currencyFormatter.format(saranHargaJual)}',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 17),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ==================== LAYAR 3: FORM CREATE / EDIT ORDER (GAYA REFERENSI KANAN) ====================
+class CreateOrderScreen extends StatefulWidget {
+  final TemaConfig temaConfig;
+  final Map<String, dynamic>? existingItem;
+  final VoidCallback onSaved;
+
+  const CreateOrderScreen({
+    super.key,
+    required this.temaConfig,
+    this.existingItem,
+    required this.onSaved,
+  });
+
+  @override
+  State<CreateOrderScreen> createState() => _CreateOrderScreenState();
+}
+
+class _CreateOrderScreenState extends State<CreateOrderScreen> {
+  late TextEditingController _pelangganCtrl;
+  late TextEditingController _detailCtrl;
+  late TextEditingController _qtyCtrl;
+  late TextEditingController _hargaCtrl;
+  late TextEditingController _dpCtrl;
+  late String _tanggalOrder;
+
+  final List<String> _kategoriPlastik = [
+    'Plastik HD',
+    'Plastik PE',
+    'Plastik PP',
+    'Plastik OPP',
+    'Paper Bag',
+    'Cup Sablon',
+  ];
+  String _kategoriDipilih = 'Plastik HD';
+
+  @override
+  void initState() {
+    super.initState();
+    final item = widget.existingItem;
+    _pelangganCtrl =
+        TextEditingController(text: item?['pelanggan']?.toString() ?? '');
+    _detailCtrl =
+        TextEditingController(text: item?['detail']?.toString() ?? '');
+    _qtyCtrl = TextEditingController(text: item?['qty']?.toString() ?? '');
+    _hargaCtrl =
+        TextEditingController(text: item?['harga_satuan']?.toString() ?? '');
+    _dpCtrl = TextEditingController(text: item?['dp']?.toString() ?? '');
+    _tanggalOrder = item?['tanggal']?.toString() ??
+        DateFormat('dd MMM yyyy').format(DateTime.now());
+  }
+
+  Future<void> _simpanOrder() async {
+    int qty = int.tryParse(_qtyCtrl.text) ?? 0;
+    int harga = int.tryParse(_hargaCtrl.text) ?? 0;
+    int dp = int.tryParse(_dpCtrl.text) ?? 0;
+    int total = qty * harga;
+
+    if (_pelangganCtrl.text.trim().isEmpty || total == 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Isi nama pelanggan, plastik(kg), dan harga/kg.')),
+      );
+      return;
+    }
+
+    String detailFinal = _detailCtrl.text.trim().isEmpty
+        ? _kategoriDipilih
+        : '${_detailCtrl.text.trim()} ($_kategoriDipilih)';
+
+    final rowData = {
+      'pelanggan': _pelangganCtrl.text.trim(),
+      'detail': detailFinal,
+      'qty': qty,
+      'harga_satuan': harga,
+      'total': total,
+      'dp': dp,
+      'status': dp >= total ? 'Lunas' : 'Belum Lunas',
+      'tanggal': _tanggalOrder,
+    };
+
+    if (widget.existingItem != null) {
+      await DatabaseHelper.instance
+          .updatePesanan(widget.existingItem!['id'] as int, rowData);
+    } else {
+      await DatabaseHelper.instance.insertPesanan(rowData);
+    }
+
+    widget.onSaved();
+    if (mounted) Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cfg = widget.temaConfig;
+    final isEditing = widget.existingItem != null;
+
+    return Scaffold(
+      backgroundColor: cfg.primaryColor,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            // Header Ungu Atas + Input Garis Bawah (Name & Date)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                      Text(
+                        isEditing ? 'Edit Order Sablon' : 'Catat Order Baru',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(width: 48),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Nama Pelanggan / Toko',
+                          style: TextStyle(color: Colors.white70, fontSize: 12),
+                        ),
+                        TextField(
+                          controller: _pelangganCtrl,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          decoration: const InputDecoration(
+                            hintText: 'Contoh: Toko Roti Berkah',
+                            hintStyle: TextStyle(color: Colors.white38),
+                            enabledBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(color: Colors.white38),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: Colors.white, width: 1.8),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        const Text(
+                          'Tanggal Order',
+                          style: TextStyle(color: Colors.white70, fontSize: 12),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          _tanggalOrder,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const Divider(color: Colors.white38, height: 18),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Panel Putih Melengkung Bawah
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
+                decoration: BoxDecoration(
+                  color: cfg.cardBgColor,
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(34)),
+                ),
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _qtyCtrl,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                labelText: 'plastik(kg)',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: TextField(
+                              controller: _hargaCtrl,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                labelText: 'Harga / plastik(kg)',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      TextField(
+                        controller: _dpCtrl,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                          labelText: 'Uang Muka / DP (Isi 0 jika belum bayar)',
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      TextField(
+                        controller: _detailCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Deskripsi (Ukuran & Warna Tinta)',
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Kategori Kemasan',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: cfg.textPrimaryColor,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: _kategoriPlastik.map((kat) {
+                          final selected = _kategoriDipilih == kat;
+                          return ChoiceChip(
+                            label: Text(kat),
+                            selected: selected,
+                            selectedColor: cfg.primaryColor,
+                            backgroundColor: cfg.surfaceSoftColor,
+                            labelStyle: TextStyle(
+                              color: selected
+                                  ? Colors.white
+                                  : cfg.textSecondaryColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12.5,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                              side: BorderSide.none,
+                            ),
+                            onSelected: (_) {
+                              setState(() => _kategoriDipilih = kat);
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 26),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: cfg.primaryColor,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(28),
+                          ),
+                        ),
+                        onPressed: _simpanOrder,
+                        child: Text(
+                          isEditing ? 'Simpan Perubahan' : 'Simpan Order',
+                          style: const TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

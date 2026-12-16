@@ -325,7 +325,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'nfy STUDIO - Gemini - github',
+                    'nfy STUDIO',
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
@@ -445,7 +445,12 @@ class DatabaseHelper {
     return await db.insert('pengeluaran', row);
   }
 
-  Future<List>> getPengeluaran() async {
+  Future<List<Map<String, dynamic>>> getPesanan() async {
+    final db = await instance.database;
+    return await db.query('pesanan', orderBy: 'id DESC');
+  }
+
+  Future<List<Map<String, dynamic>>> getPengeluaran() async {
     final db = await instance.database;
     return await db.query('pengeluaran', orderBy: 'id DESC');
   }
@@ -503,8 +508,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  List> _listPesanan = [];
-  List> _listPengeluaran = [];
+  List<Map<String, dynamic>> _listPesanan = [];
+  List<Map<String, dynamic>> _listPengeluaran = [];
 
   int _halamanAktif = 0; // 0 = Dashboard Menu, 1 = Kelola Order, 2 = Pembayaran/Bayar DP
   int _tabKelola = 0; // 0 = Order Sablon, 1 = Belanja/Biaya

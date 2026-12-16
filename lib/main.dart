@@ -325,7 +325,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'nfy STUDIO Gemini github',
+                    'nfy STUDIO - Gemini - github',
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
@@ -445,12 +445,12 @@ class DatabaseHelper {
     return await db.insert('pengeluaran', row);
   }
 
-  Future<List<Map<String, dynamic>>> getPesanan() async {
+  Future<List>> getPesanan() async {
     final db = await instance.database;
     return await db.query('pesanan', orderBy: 'id DESC');
   }
 
-  Future<List<Map<String, dynamic>>> getPengeluaran() async {
+  Future<List>> getPengeluaran() async {
     final db = await instance.database;
     return await db.query('pengeluaran', orderBy: 'id DESC');
   }
@@ -508,8 +508,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  List<Map<String, dynamic>> _listPesanan = [];
-  List<Map<String, dynamic>> _listPengeluaran = [];
+  List> _listPesanan = [];
+  List> _listPengeluaran = [];
 
   int _halamanAktif = 0; // 0 = Dashboard Menu, 1 = Kelola Order, 2 = Pembayaran/Bayar DP
   int _tabKelola = 0; // 0 = Order Sablon, 1 = Belanja/Biaya
@@ -758,69 +758,253 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _cetakNotaPdf(Map<String, dynamic> item) async {
     final pdf = pw.Document();
-    int total = item['total'] as int;
-    int dp = item['dp'] as int;
-    int sisa = total - dp;
+    final int idOrder = (item['id'] as int?) ?? 0;
+    final String noNota = 'INV-${idOrder.toString().padLeft(4, '0')}';
+    final String pelanggan = (item['pelanggan'] ?? '-').toString();
+    final String detail = (item['detail'] ?? '-').toString();
+    final String tanggal = (item['tanggal'] ?? '-').toString();
+    final String status = (item['status'] ?? 'Belum Lunas').toString();
+    final int qty = (item['qty'] as int?) ?? 0;
+    final int hargaSatuan = (item['harga_satuan'] as int?) ?? 0;
+    final int total = (item['total'] as int?) ?? (qty * hargaSatuan);
+    final int dp = (item['dp'] as int?) ?? 0;
+    final int sisa = total > dp ? (total - dp) : 0;
+    final bool isLunas = sisa == 0 || status.toLowerCase() == 'lunas';
 
     pdf.addPage(
       pw.Page(
         pageFormat: PdfPageFormat.a5,
+        margin: const pw.EdgeInsets.all(18),
         build: (pw.Context context) {
-          return pw.Padding(
-            padding: const pw.EdgeInsets.all(20),
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.Text('NOTA ORDER SABLON PLASTIK',
-                    style: pw.TextStyle(
-                        fontSize: 18, fontWeight: pw.FontWeight.bold)),
-                pw.SizedBox(height: 4),
-                pw.Text('Tanggal: ${item['tanggal']}'),
-                pw.Divider(),
-                pw.Text('Pelanggan         : ${item['pelanggan']}'),
-                pw.Text('Detail            : ${item['detail']}'),
-                pw.Text('Jumlah            : ${item['qty']} plastik(kg)'),
-                pw.Text(
-                    'Harga/plastik(kg) : ${currencyFormatter.format(item['harga_satuan'])}'),
-                pw.Divider(),
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text('Total Tagihan',
-                        style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                    pw.Text(currencyFormatter.format(total),
-                        style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                  ],
+          return pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            children: [
+              // Header Kop Usaha
+              pw.Container(
+                padding: const pw.EdgeInsets.all(12),
+                decoration: pw.BoxDecoration(
+                  color: PdfColors.pink50,
+                  border: pw.Border.all(color: PdfColors.pink200, width: 1),
+                  borderRadius: pw.BorderRadius.circular(6),
                 ),
-                pw.SizedBox(height: 6),
-                pw.Row(
+                child: pw.Row(
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    pw.Text('Sudah Dibayar (DP)'),
-                    pw.Text(currencyFormatter.format(dp)),
-                  ],
-                ),
-                pw.SizedBox(height: 6),
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text('Sisa Kekurangan',
-                        style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                    pw.Text(
-                      sisa > 0 ? currencyFormatter.format(sisa) : 'LUNAS',
-                      style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                    pw.Column(
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          'nfy STUDIO',
+                          style: pw.TextStyle(
+                            fontSize: 16,
+                            fontWeight: pw.FontWeight.bold,
+                            color: PdfColors.pink800,
+                          ),
+                        ),
+                        pw.SizedBox(height: 2),
+                        pw.Text(
+                          'Jasa Sablon Plastik & Kemasan',
+                          style: const pw.TextStyle(
+                            fontSize: 10,
+                            color: PdfColors.grey700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    pw.Column(
+                      crossAxisAlignment: pw.CrossAxisAlignment.end,
+                      children: [
+                        pw.Text(
+                          'NOTA ORDER',
+                          style: pw.TextStyle(
+                            fontSize: 12,
+                            fontWeight: pw.FontWeight.bold,
+                            color: PdfColors.grey800,
+                          ),
+                        ),
+                        pw.SizedBox(height: 2),
+                        pw.Text(
+                          noNota,
+                          style: pw.TextStyle(
+                            fontSize: 10,
+                            fontWeight: pw.FontWeight.bold,
+                            color: PdfColors.pink700,
+                          ),
+                        ),
+                        pw.Text(
+                          'Tgl: $tanggal',
+                          style: const pw.TextStyle(
+                            fontSize: 9.5,
+                            color: PdfColors.grey700,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                pw.SizedBox(height: 12),
-                pw.Text('Status: ${item['status']}'),
-                pw.Spacer(),
-                pw.Center(
-                  child: pw.Text('Terima kasih atas kepercayaan order Anda!',
-                      style: const pw.TextStyle(fontSize: 11)),
+              ),
+              pw.SizedBox(height: 12),
+
+              // Info Pelanggan & Status Pembayaran
+              pw.Container(
+                padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: pw.BoxDecoration(
+                  border: pw.Border.all(color: PdfColors.grey300),
+                  borderRadius: pw.BorderRadius.circular(5),
                 ),
-              ],
-            ),
+                child: pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Column(
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text('Pelanggan / Pemesan:',
+                            style: const pw.TextStyle(
+                                fontSize: 9, color: PdfColors.grey600)),
+                        pw.SizedBox(height: 2),
+                        pw.Text(pelanggan,
+                            style: pw.TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: pw.FontWeight.bold)),
+                      ],
+                    ),
+                    pw.Container(
+                      padding: const pw.EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: pw.BoxDecoration(
+                        color: isLunas ? PdfColors.green50 : PdfColors.orange50,
+                        border: pw.Border.all(
+                          color:
+                              isLunas ? PdfColors.green400 : PdfColors.orange400,
+                        ),
+                        borderRadius: pw.BorderRadius.circular(4),
+                      ),
+                      child: pw.Text(
+                        isLunas ? 'LUNAS' : 'BELUM LUNAS',
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: pw.FontWeight.bold,
+                          color: isLunas
+                              ? PdfColors.green800
+                              : PdfColors.orange800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              pw.SizedBox(height: 12),
+
+              // Tabel Rincian Item Order
+              pw.Table(
+                border: pw.TableBorder.all(color: PdfColors.grey300, width: 0.8),
+                columnWidths: {
+                  0: const pw.FlexColumnWidth(2.8),
+                  1: const pw.FlexColumnWidth(1.1),
+                  2: const pw.FlexColumnWidth(1.5),
+                  3: const pw.FlexColumnWidth(1.6),
+                },
+                children: [
+                  pw.TableRow(
+                    decoration: const pw.BoxDecoration(color: PdfColors.grey100),
+                    children: [
+                      _pdfCellHeader('Deskripsi Sablon'),
+                      _pdfCellHeader('Jumlah', align: pw.TextAlign.right),
+                      _pdfCellHeader('Harga/kg', align: pw.TextAlign.right),
+                      _pdfCellHeader('Subtotal', align: pw.TextAlign.right),
+                    ],
+                  ),
+                  pw.TableRow(
+                    children: [
+                      _pdfCellBody(detail),
+                      _pdfCellBody('$qty kg', align: pw.TextAlign.right),
+                      _pdfCellBody(currencyFormatter.format(hargaSatuan),
+                          align: pw.TextAlign.right),
+                      _pdfCellBody(currencyFormatter.format(total),
+                          align: pw.TextAlign.right, isBold: true),
+                    ],
+                  ),
+                ],
+              ),
+              pw.SizedBox(height: 12),
+
+              // Ringkasan Tagihan, DP & Sisa
+              pw.Align(
+                alignment: pw.Alignment.centerRight,
+                child: pw.Container(
+                  width: 210,
+                  padding: const pw.EdgeInsets.all(10),
+                  decoration: pw.BoxDecoration(
+                    color: PdfColors.grey50,
+                    border: pw.Border.all(color: PdfColors.grey300),
+                    borderRadius: pw.BorderRadius.circular(5),
+                  ),
+                  child: pw.Column(
+                    children: [
+                      _pdfSummaryRow('Total Tagihan',
+                          currencyFormatter.format(total),
+                          isBold: true),
+                      pw.SizedBox(height: 4),
+                      _pdfSummaryRow(
+                          'Uang Muka / DP', currencyFormatter.format(dp)),
+                      pw.Divider(color: PdfColors.grey400, height: 10),
+                      _pdfSummaryRow(
+                        'Sisa Kekurangan',
+                        sisa > 0 ? currencyFormatter.format(sisa) : 'Rp 0 (LUNAS)',
+                        isBold: true,
+                        valueColor:
+                            sisa > 0 ? PdfColors.red800 : PdfColors.green800,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              pw.SizedBox(height: 10),
+
+              // Catatan Transaksi
+              pw.Text(
+                'Catatan: Simpan nota ini sebagai bukti transaksi & pengambilan order sablon.',
+                style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
+              ),
+              pw.Spacer(),
+
+              // Area Tanda Tangan
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Column(
+                    children: [
+                      pw.Text('Penerima / Pemesan',
+                          style: const pw.TextStyle(fontSize: 10)),
+                      pw.SizedBox(height: 36),
+                      pw.Text('( ___________________ )',
+                          style: const pw.TextStyle(
+                              fontSize: 9.5, color: PdfColors.grey700)),
+                    ],
+                  ),
+                  pw.Column(
+                    children: [
+                      pw.Text('Hormat Kami,',
+                          style: const pw.TextStyle(fontSize: 10)),
+                      pw.SizedBox(height: 36),
+                      pw.Text('(     nfy STUDIO     )',
+                          style: pw.TextStyle(
+                              fontSize: 9.5,
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.grey800)),
+                    ],
+                  ),
+                ],
+              ),
+              pw.SizedBox(height: 10),
+              pw.Center(
+                child: pw.Text(
+                  'Terima kasih telah mempercayakan order sablon Anda kepada nfy STUDIO.',
+                  style: const pw.TextStyle(fontSize: 9.5, color: PdfColors.grey700),
+                ),
+              ),
+            ],
           );
         },
       ),
@@ -828,6 +1012,68 @@ class _HomePageState extends State<HomePage> {
 
     await Printing.layoutPdf(
       onLayout: (PdfPageFormat format) async => pdf.save(),
+    );
+  }
+
+  pw.Widget _pdfCellHeader(String text, {pw.TextAlign align = pw.TextAlign.left}) {
+    return pw.Padding(
+      padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+      child: pw.Text(
+        text,
+        textAlign: align,
+        style: pw.TextStyle(
+          fontSize: 9.5,
+          fontWeight: pw.FontWeight.bold,
+          color: PdfColors.grey800,
+        ),
+      ),
+    );
+  }
+
+  pw.Widget _pdfCellBody(
+    String text, {
+    pw.TextAlign align = pw.TextAlign.left,
+    bool isBold = false,
+  }) {
+    return pw.Padding(
+      padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 7),
+      child: pw.Text(
+        text,
+        textAlign: align,
+        style: pw.TextStyle(
+          fontSize: 10,
+          fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
+          color: PdfColors.grey900,
+        ),
+      ),
+    );
+  }
+
+  pw.Widget _pdfSummaryRow(
+    String label,
+    String value, {
+    bool isBold = false,
+    PdfColor? valueColor,
+  }) {
+    return pw.Row(
+      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+      children: [
+        pw.Text(
+          label,
+          style: pw.TextStyle(
+            fontSize: 10,
+            fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
+          ),
+        ),
+        pw.Text(
+          value,
+          style: pw.TextStyle(
+            fontSize: 10,
+            fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
+            color: valueColor ?? PdfColors.grey900,
+          ),
+        ),
+      ],
     );
   }
 

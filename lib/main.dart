@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
@@ -15,11 +16,11 @@ void main() async {
 }
 
 enum TemaBackground {
-  metroDark,
-  metroLight,
-  metroCobalt,
-  metroCrimson,
-  metroEmerald,
+  micaDark,
+  micaLight,
+  acrylicCobalt,
+  acrylicTeal,
+  acrylicPlum,
 }
 
 class TemaConfig {
@@ -27,85 +28,113 @@ class TemaConfig {
   final String deskripsi;
   final Brightness brightness;
   final Color scaffoldBgColor;
+  final Color gradientTop;
+  final Color gradientBottom;
   final Color textPrimaryColor;
   final Color textSecondaryColor;
   final Color accentColor;
-  final Color tileBgNeutral;
+  final Color surfaceColor;
+  final Color surfaceSubtle;
   final Color borderColor;
+  final double blurSigma;
 
   const TemaConfig({
     required this.judul,
     required this.deskripsi,
     required this.brightness,
     required this.scaffoldBgColor,
+    required this.gradientTop,
+    required this.gradientBottom,
     required this.textPrimaryColor,
     required this.textSecondaryColor,
     required this.accentColor,
-    required this.tileBgNeutral,
+    required this.surfaceColor,
+    required this.surfaceSubtle,
     required this.borderColor,
+    required this.blurSigma,
   });
 
   static TemaConfig dariPilihan(TemaBackground pilihan) {
     switch (pilihan) {
-      case TemaBackground.metroDark:
-        return const TemaConfig(
-          judul: 'Metro Dark (Default)',
-          deskripsi: 'Latar hitam legam khas Windows Phone dengan tile kontras',
+      case TemaBackground.micaDark:
+        return TemaConfig(
+          judul: 'Mica Dark (Windows 11 Default)',
+          deskripsi: 'Lapisan Mica gelap halus dengan aksen biru Fluent',
           brightness: Brightness.dark,
-          scaffoldBgColor: Color(0xFF000000),
-          textPrimaryColor: Color(0xFFFFFFFF),
-          textSecondaryColor: Color(0xFFA0A0A0),
-          accentColor: Color(0xFF0078D7), // Metro Blue
-          tileBgNeutral: Color(0xFF1F1F1F),
-          borderColor: Color(0xFF333333),
+          scaffoldBgColor: const Color(0xFF1C1C1C),
+          gradientTop: const Color(0xFF20252E),
+          gradientBottom: const Color(0xFF17181B),
+          textPrimaryColor: const Color(0xFFF3F3F3),
+          textSecondaryColor: const Color(0xFFABABAB),
+          accentColor: const Color(0xFF60CDFF), // Win11 Dark Accent Blue
+          surfaceColor: Colors.white.withOpacity(0.065),
+          surfaceSubtle: Colors.white.withOpacity(0.04),
+          borderColor: Colors.white.withOpacity(0.095),
+          blurSigma: 22,
         );
-      case TemaBackground.metroLight:
-        return const TemaConfig(
-          judul: 'Metro Light',
-          deskripsi: 'Latar putih datar dengan tile warna-warni tajam',
+      case TemaBackground.micaLight:
+        return TemaConfig(
+          judul: 'Mica Light',
+          deskripsi: 'Latar terang bersih ala Windows 11 Light Mode',
           brightness: Brightness.light,
-          scaffoldBgColor: Color(0xFFFFFFFF),
-          textPrimaryColor: Color(0xFF000000),
-          textSecondaryColor: Color(0xFF666666),
-          accentColor: Color(0xFF0078D7),
-          tileBgNeutral: Color(0xFFF0F0F0),
-          borderColor: Color(0xFFD0D0D0),
+          scaffoldBgColor: const Color(0xFFF3F3F3),
+          gradientTop: const Color(0xFFECF2FA),
+          gradientBottom: const Color(0xFFF6F6F6),
+          textPrimaryColor: const Color(0xFF1A1A1A),
+          textSecondaryColor: const Color(0xFF5F6368),
+          accentColor: const Color(0xFF0067C0), // Win11 Light Accent Blue
+          surfaceColor: Colors.white.withOpacity(0.76),
+          surfaceSubtle: Colors.black.withOpacity(0.03),
+          borderColor: Colors.black.withOpacity(0.075),
+          blurSigma: 20,
         );
-      case TemaBackground.metroCobalt:
-        return const TemaConfig(
-          judul: 'Metro Cobalt',
-          deskripsi: 'Dominasi biru cobalt tegas di atas latar gelap',
+      case TemaBackground.acrylicCobalt:
+        return TemaConfig(
+          judul: 'Acrylic Cobalt',
+          deskripsi: 'Nuansa kaca biru lembut dengan kontras nyaman',
           brightness: Brightness.dark,
-          scaffoldBgColor: Color(0xFF060E1A),
-          textPrimaryColor: Color(0xFFFFFFFF),
-          textSecondaryColor: Color(0xFF8AA8C7),
-          accentColor: Color(0xFF0050EF),
-          tileBgNeutral: Color(0xFF102038),
-          borderColor: Color(0xFF1E3A5F),
+          scaffoldBgColor: const Color(0xFF0F1724),
+          gradientTop: const Color(0xFF162742),
+          gradientBottom: const Color(0xFF0E141E),
+          textPrimaryColor: const Color(0xFFF2F6FC),
+          textSecondaryColor: const Color(0xFF9EB0C8),
+          accentColor: const Color(0xFF4CC2FF),
+          surfaceColor: const Color(0xFF1E3250).withOpacity(0.45),
+          surfaceSubtle: Colors.white.withOpacity(0.04),
+          borderColor: const Color(0xFF7BB8FF).withOpacity(0.18),
+          blurSigma: 24,
         );
-      case TemaBackground.metroCrimson:
-        return const TemaConfig(
-          judul: 'Metro Crimson',
-          deskripsi: 'Aksen merah crimson bold khas Metro UI',
+      case TemaBackground.acrylicTeal:
+        return TemaConfig(
+          judul: 'Acrylic Teal',
+          deskripsi: 'Sentuhan kaca hijau tosca elegan khas Fluent',
           brightness: Brightness.dark,
-          scaffoldBgColor: Color(0xFF0F0507),
-          textPrimaryColor: Color(0xFFFFFFFF),
-          textSecondaryColor: Color(0xFFC49BA2),
-          accentColor: Color(0xFFA20025),
-          tileBgNeutral: Color(0xFF211014),
-          borderColor: Color(0xFF421E26),
+          scaffoldBgColor: const Color(0xFF101C1B),
+          gradientTop: const Color(0xFF17312E),
+          gradientBottom: const Color(0xFF0E1615),
+          textPrimaryColor: const Color(0xFFF0F9F8),
+          textSecondaryColor: const Color(0xFF9ABCB8),
+          accentColor: const Color(0xFF47D1C2),
+          surfaceColor: const Color(0xFF1C3A36).withOpacity(0.45),
+          surfaceSubtle: Colors.white.withOpacity(0.04),
+          borderColor: const Color(0xFF6FE3D5).withOpacity(0.18),
+          blurSigma: 24,
         );
-      case TemaBackground.metroEmerald:
-        return const TemaConfig(
-          judul: 'Metro Emerald',
-          deskripsi: 'Aksen hijau emerald flat dan modern',
+      case TemaBackground.acrylicPlum:
+        return TemaConfig(
+          judul: 'Acrylic Plum',
+          deskripsi: 'Mica ungu gelap modern yang lembut di mata',
           brightness: Brightness.dark,
-          scaffoldBgColor: Color(0xFF050F0B),
-          textPrimaryColor: Color(0xFFFFFFFF),
-          textSecondaryColor: Color(0xFF8BB8A6),
-          accentColor: Color(0xFF008A00),
-          tileBgNeutral: Color(0xFF11261E),
-          borderColor: Color(0xFF1F4536),
+          scaffoldBgColor: const Color(0xFF1A1421),
+          gradientTop: const Color(0xFF2E203D),
+          gradientBottom: const Color(0xFF15111A),
+          textPrimaryColor: const Color(0xFFF7F2FA),
+          textSecondaryColor: const Color(0xFFBBAAC8),
+          accentColor: const Color(0xFFC29CFF),
+          surfaceColor: const Color(0xFF342444).withOpacity(0.45),
+          surfaceSubtle: Colors.white.withOpacity(0.04),
+          borderColor: const Color(0xFFD5B8FF).withOpacity(0.18),
+          blurSigma: 24,
         );
     }
   }
@@ -119,7 +148,7 @@ class SablonApp extends StatefulWidget {
 }
 
 class _SablonAppState extends State<SablonApp> {
-  TemaBackground _temaAktif = TemaBackground.metroDark;
+  TemaBackground _temaAktif = TemaBackground.micaDark;
   String? _pathGambarBackground;
   bool _selesaiSplash = false;
 
@@ -135,7 +164,7 @@ class _SablonAppState extends State<SablonApp> {
     final pathBg =
         await DatabaseHelper.instance.getPengaturan('gambar_background');
 
-    TemaBackground temaDimuat = TemaBackground.metroDark;
+    TemaBackground temaDimuat = TemaBackground.micaDark;
     if (namaTema != null) {
       for (var item in TemaBackground.values) {
         if (item.name == namaTema) {
@@ -187,7 +216,7 @@ class _SablonAppState extends State<SablonApp> {
     final config = TemaConfig.dariPilihan(_temaAktif);
 
     return MaterialApp(
-      title: 'nfy STUDIO - Metro Pembukuan',
+      title: 'nfy STUDIO  - Sablon Paid',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: config.brightness,
@@ -211,6 +240,60 @@ class _SablonAppState extends State<SablonApp> {
               onSelesai: _lanjutKeBeranda,
             ),
     );
+  }
+}
+
+/// Reusable Fluent / Acrylic Card Widget
+class FluentCard extends StatelessWidget {
+  final Widget child;
+  final TemaConfig config;
+  final EdgeInsetsGeometry padding;
+  final double radius;
+  final VoidCallback? onTap;
+  final Color? tintColor;
+
+  const FluentCard({
+    super.key,
+    required this.child,
+    required this.config,
+    this.padding = const EdgeInsets.all(14),
+    this.radius = 12,
+    this.onTap,
+    this.tintColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final content = ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: config.blurSigma,
+          sigmaY: config.blurSigma,
+        ),
+        child: Container(
+          padding: padding,
+          decoration: BoxDecoration(
+            color: tintColor ?? config.surfaceColor,
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(color: config.borderColor, width: 1),
+          ),
+          child: child,
+        ),
+      ),
+    );
+
+    if (onTap != null) {
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(radius),
+          onTap: onTap,
+          child: content,
+        ),
+      );
+    }
+    return content;
   }
 }
 
@@ -249,42 +332,71 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
   Widget build(BuildContext context) {
     final cfg = widget.temaConfig;
     return Scaffold(
-      backgroundColor: cfg.accentColor,
-      body: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(Icons.print_sharp, size: 72, color: Colors.white),
-            const SizedBox(height: 16),
-            const Text(
-              'nfy STUDIO Gemini github',
-              style: TextStyle(
-                fontSize: 48,
-                fontWeight: FontWeight.w200,
-                color: Colors.white,
-                letterSpacing: -1.2,
-                height: 1.0,
-              ),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [cfg.gradientTop, cfg.gradientBottom],
+          ),
+        ),
+        child: Center(
+          child: FluentCard(
+            config: cfg,
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 68,
+                  height: 68,
+                  decoration: BoxDecoration(
+                    color: cfg.accentColor.withOpacity(0.18),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: cfg.accentColor.withOpacity(0.45),
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.print_rounded,
+                    size: 36,
+                    color: cfg.accentColor,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  'nfy STUDIO',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.4,
+                    color: cfg.textPrimaryColor,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Kas & Pembukuan Sablon',
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    color: cfg.textSecondaryColor,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: 140,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      color: cfg.accentColor,
+                      backgroundColor: cfg.borderColor,
+                      minHeight: 3.5,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 6),
-            const Text(
-              'kas & sablon order',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w300,
-                color: Colors.white70,
-              ),
-            ),
-            const SizedBox(height: 48),
-            const LinearProgressIndicator(
-              color: Colors.white,
-              backgroundColor: Colors.white24,
-              minHeight: 3,
-            ),
-            const SizedBox(height: 18),
-          ],
+          ),
         ),
       ),
     );
@@ -422,7 +534,7 @@ class _HomePageState extends State<HomePage> {
   List<Map<String, dynamic>> _listPesanan = [];
   List<Map<String, dynamic>> _listPengeluaran = [];
 
-  int _pivotIndex = 0; // 0: start (tiles), 1: orders, 2: belanja, 3: hpp
+  int _navIndex = 0; // 0: Beranda, 1: Order, 2: Belanja, 3: HPP
 
   int totalUangMasuk = 0;
   int totalPiutang = 0;
@@ -523,129 +635,177 @@ class _HomePageState extends State<HomePage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: cfg.scaffoldBgColor,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      backgroundColor: Colors.transparent,
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setModalState) {
             final hasCustomBg = widget.pathGambarBackground != null &&
                 File(widget.pathGambarBackground!).existsSync();
 
-            return Container(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 26),
-              decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: cfg.accentColor, width: 3)),
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'pengaturan tema',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w200,
-                        color: cfg.textPrimaryColor,
-                      ),
+            return ClipRRect(
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(18)),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+                  decoration: BoxDecoration(
+                    color: cfg.scaffoldBgColor.withOpacity(0.88),
+                    border: Border(
+                      top: BorderSide(color: cfg.borderColor, width: 1),
                     ),
-                    const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: cfg.tileBgNeutral,
-                        border: Border.all(color: cfg.borderColor),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            'background galeri hp',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13,
-                              color: cfg.textPrimaryColor,
+                  ),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Center(
+                          child: Container(
+                            width: 38,
+                            height: 4,
+                            decoration: BoxDecoration(
+                              color: cfg.textSecondaryColor.withOpacity(0.4),
+                              borderRadius: BorderRadius.circular(99),
                             ),
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            hasCustomBg
-                                ? 'Gambar galeri aktif & tersimpan permanen'
-                                : 'Memakai latar warna solid Metro UI',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: cfg.textSecondaryColor,
-                            ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Pengaturan Tampilan',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: cfg.textPrimaryColor,
                           ),
-                          const SizedBox(height: 10),
-                          Row(
+                        ),
+                        const SizedBox(height: 14),
+                        FluentCard(
+                          config: cfg,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Expanded(
-                                child: OutlinedButton(
-                                  style: OutlinedButton.styleFrom(
-                                    shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.zero),
-                                    side: BorderSide(color: cfg.accentColor),
-                                  ),
-                                  onPressed: () =>
-                                      _pilihGambarDariGaleri(setModalState),
-                                  child: Text('PILIH GALERI',
-                                      style: TextStyle(
-                                          color: cfg.textPrimaryColor)),
+                              Text(
+                                'Latar Gambar Galeri HP',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13.5,
+                                  color: cfg.textPrimaryColor,
                                 ),
                               ),
-                              if (hasCustomBg) ...[
-                                const SizedBox(width: 8),
-                                OutlinedButton(
-                                  style: OutlinedButton.styleFrom(
-                                    shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.zero),
-                                    side: const BorderSide(color: Colors.red),
-                                  ),
-                                  onPressed: () {
-                                    widget.onGambarBackgroundChanged(null);
-                                    setModalState(() {});
-                                  },
-                                  child: const Text('HAPUS',
-                                      style: TextStyle(color: Colors.red)),
+                              const SizedBox(height: 4),
+                              Text(
+                                hasCustomBg
+                                    ? 'Wallpaper galeri aktif di balik lapisan Mica/Acrylic'
+                                    : 'Saat ini memakai gradasi Mica bawaan Windows 11',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: cfg.textSecondaryColor,
                                 ),
-                              ],
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: OutlinedButton.icon(
+                                      style: OutlinedButton.styleFrom(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                        side:
+                                            BorderSide(color: cfg.accentColor),
+                                      ),
+                                      onPressed: () =>
+                                          _pilihGambarDariGaleri(setModalState),
+                                      icon: Icon(Icons.photo_library_outlined,
+                                          size: 18, color: cfg.accentColor),
+                                      label: Text('Pilih Galeri',
+                                          style: TextStyle(
+                                              color: cfg.textPrimaryColor)),
+                                    ),
+                                  ),
+                                  if (hasCustomBg) ...[
+                                    const SizedBox(width: 8),
+                                    OutlinedButton(
+                                      style: OutlinedButton.styleFrom(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                        side: const BorderSide(
+                                            color: Colors.redAccent),
+                                      ),
+                                      onPressed: () {
+                                        widget.onGambarBackgroundChanged(null);
+                                        setModalState(() {});
+                                      },
+                                      child: const Text('Hapus',
+                                          style: TextStyle(
+                                              color: Colors.redAccent)),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ],
                           ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    ...TemaBackground.values.map((tema) {
-                      final itemConfig = TemaConfig.dariPilihan(tema);
-                      return RadioListTile<TemaBackground>(
-                        value: tema,
-                        groupValue: pilihanSementara,
-                        activeColor: itemConfig.accentColor,
-                        shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero),
-                        title: Text(itemConfig.judul,
-                            style: TextStyle(
-                                color: cfg.textPrimaryColor,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 14)),
-                        subtitle: Text(itemConfig.deskripsi,
-                            style: TextStyle(
-                                color: cfg.textSecondaryColor, fontSize: 11.5)),
-                        secondary: Container(
-                          width: 24,
-                          height: 24,
-                          color: itemConfig.accentColor,
                         ),
-                        onChanged: (nilai) {
-                          if (nilai != null) {
-                            setModalState(() => pilihanSementara = nilai);
-                            widget.onTemaChanged(nilai);
-                          }
-                        },
-                      );
-                    }),
-                  ],
+                        const SizedBox(height: 14),
+                        ...TemaBackground.values.map((tema) {
+                          final itemConfig = TemaConfig.dariPilihan(tema);
+                          final isSelected = pilihanSementara == tema;
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? cfg.accentColor.withOpacity(0.14)
+                                  : cfg.surfaceSubtle,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: isSelected
+                                    ? cfg.accentColor.withOpacity(0.6)
+                                    : cfg.borderColor,
+                              ),
+                            ),
+                            child: RadioListTile<TemaBackground>(
+                              value: tema,
+                              groupValue: pilihanSementara,
+                              activeColor: cfg.accentColor,
+                              title: Text(
+                                itemConfig.judul,
+                                style: TextStyle(
+                                  color: cfg.textPrimaryColor,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 13.5,
+                                ),
+                              ),
+                              subtitle: Text(
+                                itemConfig.deskripsi,
+                                style: TextStyle(
+                                  color: cfg.textSecondaryColor,
+                                  fontSize: 11.5,
+                                ),
+                              ),
+                              secondary: Container(
+                                width: 22,
+                                height: 22,
+                                decoration: BoxDecoration(
+                                  color: itemConfig.accentColor,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                              ),
+                              onChanged: (nilai) {
+                                if (nilai != null) {
+                                  setModalState(() => pilihanSementara = nilai);
+                                  widget.onTemaChanged(nilai);
+                                }
+                              },
+                            ),
+                          );
+                        }),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             );
@@ -680,7 +840,10 @@ class _HomePageState extends State<HomePage> {
             children: [
               pw.Container(
                 padding: const pw.EdgeInsets.all(12),
-                decoration: const pw.BoxDecoration(color: PdfColors.black),
+                decoration: const pw.BoxDecoration(
+                  color: PdfColors.blueGrey900,
+                  borderRadius: pw.BorderRadius.all(pw.Radius.circular(8)),
+                ),
                 child: pw.Row(
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                   children: [
@@ -717,8 +880,10 @@ class _HomePageState extends State<HomePage> {
               pw.Container(
                 padding:
                     const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration:
-                    pw.BoxDecoration(border: pw.Border.all(color: PdfColors.black)),
+                decoration: pw.BoxDecoration(
+                  border: pw.Border.all(color: PdfColors.blueGrey400),
+                  borderRadius: const pw.BorderRadius.all(pw.Radius.circular(6)),
+                ),
                 child: pw.Row(
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                   children: [
@@ -747,7 +912,8 @@ class _HomePageState extends State<HomePage> {
               ),
               pw.SizedBox(height: 12),
               pw.Table(
-                border: pw.TableBorder.all(color: PdfColors.black, width: 0.8),
+                border: pw.TableBorder.all(
+                    color: PdfColors.blueGrey300, width: 0.8),
                 columnWidths: {
                   0: const pw.FlexColumnWidth(2.8),
                   1: const pw.FlexColumnWidth(1.1),
@@ -756,7 +922,8 @@ class _HomePageState extends State<HomePage> {
                 },
                 children: [
                   pw.TableRow(
-                    decoration: const pw.BoxDecoration(color: PdfColors.grey200),
+                    decoration:
+                        const pw.BoxDecoration(color: PdfColors.blueGrey50),
                     children: [
                       _pdfCell('Deskripsi Sablon', isBold: true),
                       _pdfCell('Qty', align: pw.TextAlign.right, isBold: true),
@@ -785,7 +952,9 @@ class _HomePageState extends State<HomePage> {
                   width: 210,
                   padding: const pw.EdgeInsets.all(10),
                   decoration: pw.BoxDecoration(
-                    border: pw.Border.all(color: PdfColors.black),
+                    border: pw.Border.all(color: PdfColors.blueGrey400),
+                    borderRadius:
+                        const pw.BorderRadius.all(pw.Radius.circular(6)),
                   ),
                   child: pw.Column(
                     children: [
@@ -795,7 +964,7 @@ class _HomePageState extends State<HomePage> {
                       pw.SizedBox(height: 4),
                       _pdfSummaryRow(
                           'DP / Uang Muka', currencyFormatter.format(dp)),
-                      pw.Divider(color: PdfColors.black, height: 10),
+                      pw.Divider(color: PdfColors.blueGrey300, height: 10),
                       _pdfSummaryRow(
                         'Sisa Kekurangan',
                         sisa > 0
@@ -886,94 +1055,98 @@ class _HomePageState extends State<HomePage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: cfg.scaffoldBgColor,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-      builder: (ctx) => Container(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: cfg.accentColor, width: 3)),
-        ),
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
-          left: 20,
-          right: 20,
-          top: 20,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              isEditing ? 'edit belanja bahan' : 'input belanja bahan',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w200,
-                color: cfg.textPrimaryColor,
-              ),
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+          child: Container(
+            decoration: BoxDecoration(
+              color: cfg.scaffoldBgColor.withOpacity(0.9),
+              border: Border(top: BorderSide(color: cfg.borderColor)),
             ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: ketCtrl,
-              style: TextStyle(color: cfg.textPrimaryColor),
-              decoration: InputDecoration(
-                labelText: 'Keterangan (Tinta, Plastik, Screen)',
-                filled: true,
-                fillColor: cfg.tileBgNeutral,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.zero,
-                  borderSide: BorderSide(color: cfg.borderColor),
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
+              left: 20,
+              right: 20,
+              top: 20,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  isEditing ? 'Edit Belanja Bahan' : 'Input Belanja Bahan',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: cfg.textPrimaryColor,
+                  ),
                 ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: nominalCtrl,
-              keyboardType: TextInputType.number,
-              style: TextStyle(color: cfg.textPrimaryColor),
-              decoration: InputDecoration(
-                labelText: 'Nominal (Rp)',
-                filled: true,
-                fillColor: cfg.tileBgNeutral,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.zero,
-                  borderSide: BorderSide(color: cfg.borderColor),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: ketCtrl,
+                  style: TextStyle(color: cfg.textPrimaryColor),
+                  decoration: _fluentInputDeco(
+                    cfg,
+                    'Keterangan (Tinta, Plastik, Screen)',
+                    Icons.inventory_2_outlined,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: nominalCtrl,
+                  keyboardType: TextInputType.number,
+                  style: TextStyle(color: cfg.textPrimaryColor),
+                  decoration: _fluentInputDeco(
+                    cfg,
+                    'Nominal (Rp)',
+                    Icons.payments_outlined,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: cfg.accentColor,
+                    foregroundColor: cfg.brightness == Brightness.dark
+                        ? const Color(0xFF0A141D)
+                        : Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onPressed: () async {
+                    int nominal = int.tryParse(nominalCtrl.text) ?? 0;
+                    if (ketCtrl.text.trim().isEmpty || nominal == 0) return;
+
+                    final rowData = {
+                      'keterangan': ketCtrl.text.trim(),
+                      'nominal': nominal,
+                      'tanggal': isEditing
+                          ? existingItem['tanggal']
+                          : DateFormat('dd MMM yyyy').format(DateTime.now()),
+                    };
+
+                    if (isEditing) {
+                      await DatabaseHelper.instance.updatePengeluaran(
+                          existingItem['id'] as int, rowData);
+                    } else {
+                      await DatabaseHelper.instance.insertPengeluaran(rowData);
+                    }
+
+                    if (mounted) Navigator.pop(ctx);
+                    _refreshData();
+                  },
+                  child: Text(
+                    isEditing ? 'Simpan Perubahan' : 'Simpan Belanja',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 18),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: cfg.accentColor,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.zero),
-              ),
-              onPressed: () async {
-                int nominal = int.tryParse(nominalCtrl.text) ?? 0;
-                if (ketCtrl.text.trim().isEmpty || nominal == 0) return;
-
-                final rowData = {
-                  'keterangan': ketCtrl.text.trim(),
-                  'nominal': nominal,
-                  'tanggal': isEditing
-                      ? existingItem['tanggal']
-                      : DateFormat('dd MMM yyyy').format(DateTime.now()),
-                };
-
-                if (isEditing) {
-                  await DatabaseHelper.instance
-                      .updatePengeluaran(existingItem['id'] as int, rowData);
-                } else {
-                  await DatabaseHelper.instance.insertPengeluaran(rowData);
-                }
-
-                if (mounted) Navigator.pop(ctx);
-                _refreshData();
-              },
-              child: Text(isEditing ? 'SIMPAN PERUBAHAN' : 'SIMPAN BELANJA'),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -991,88 +1164,471 @@ class _HomePageState extends State<HomePage> {
       body: Stack(
         fit: StackFit.expand,
         children: [
+          // Background Mica Gradient / Wallpaper Galeri
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [cfg.gradientTop, cfg.gradientBottom],
+              ),
+            ),
+          ),
           if (hasCustomBg) ...[
             Image.file(
               File(widget.pathGambarBackground!),
               fit: BoxFit.cover,
             ),
             Container(
-              color: cfg.scaffoldBgColor.withOpacity(0.76),
+              color: cfg.scaffoldBgColor.withOpacity(0.72),
             ),
           ],
+
           SafeArea(
+            child: Column(
+              children: [
+                // Windows 11 Top App Bar (Clean & Rounded)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: cfg.accentColor.withOpacity(0.18),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: cfg.accentColor.withOpacity(0.35),
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.print_rounded,
+                          color: cfg.accentColor,
+                          size: 22,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _navTitle(_navIndex),
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                                color: cfg.textPrimaryColor,
+                                letterSpacing: -0.3,
+                              ),
+                            ),
+                            Text(
+                              'nfy STUDIO • Pembukuan Sablon',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: cfg.textSecondaryColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      FluentCard(
+                        config: cfg,
+                        radius: 10,
+                        padding: EdgeInsets.zero,
+                        child: IconButton(
+                          tooltip: 'Pengaturan Tema',
+                          icon: Icon(Icons.tune_rounded,
+                              color: cfg.textPrimaryColor, size: 20),
+                          onPressed: _showSettingsSheet,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Main Content
+                Expanded(
+                  child: _buildBody(cfg, kasBersih),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+
+      // Floating Windows 11 Taskbar / Dock Navigation
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+        child: FluentCard(
+          config: cfg,
+          radius: 16,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _buildDockItem(cfg, 0, Icons.dashboard_rounded, 'Beranda'),
+              _buildDockItem(cfg, 1, Icons.receipt_long_rounded, 'Order'),
+              _buildDockItem(cfg, 2, Icons.shopping_bag_rounded, 'Belanja'),
+              _buildDockItem(cfg, 3, Icons.calculate_rounded, 'HPP'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _navTitle(int idx) {
+    switch (idx) {
+      case 1:
+        return 'Daftar Order';
+      case 2:
+        return 'Belanja Bahan';
+      case 3:
+        return 'Kalkulator HPP';
+      case 0:
+      default:
+        return 'Dashboard';
+    }
+  }
+
+  Widget _buildDockItem(
+      TemaConfig cfg, int idx, IconData icon, String label) {
+    final active = _navIndex == idx;
+    return Expanded(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: () => setState(() => _navIndex = idx),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            color: active
+                ? cfg.accentColor.withOpacity(0.18)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 21,
+                color: active ? cfg.accentColor : cfg.textSecondaryColor,
+              ),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+                  color: active ? cfg.textPrimaryColor : cfg.textSecondaryColor,
+                ),
+              ),
+              const SizedBox(height: 2),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                width: active ? 16 : 0,
+                height: 3,
+                decoration: BoxDecoration(
+                  color: cfg.accentColor,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBody(TemaConfig cfg, int kasBersih) {
+    switch (_navIndex) {
+      case 1:
+        return _buildOrdersView(cfg);
+      case 2:
+        return _buildBelanjaView(cfg);
+      case 3:
+        return _KalkulatorHppFluent(
+          temaConfig: cfg,
+          currencyFormatter: currencyFormatter,
+        );
+      case 0:
+      default:
+        return _buildDashboardView(cfg, kasBersih);
+    }
+  }
+
+  Widget _buildDashboardView(TemaConfig cfg, int kasBersih) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
+      children: [
+        // Hero Acrylic Summary Card
+        FluentCard(
+          config: cfg,
+          radius: 16,
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Saldo Kas Bersih',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: cfg.textSecondaryColor,
+                    ),
+                  ),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: cfg.accentColor.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                    child: Text(
+                      '$totalKg plastik(kg)',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: cfg.accentColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                currencyFormatter.format(kasBersih),
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.6,
+                  color: cfg.textPrimaryColor,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: _miniStatPill(
+                      cfg,
+                      'Uang Masuk',
+                      _formatSingkat(totalUangMasuk),
+                      const Color(0xFF4CCB7E),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _miniStatPill(
+                      cfg,
+                      'Total Omzet',
+                      _formatSingkat(totalOmzet),
+                      cfg.accentColor,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // 2x2 Bento Stat Grid ala Windows 11 Widgets
+        Row(
+          children: [
+            Expanded(
+              child: FluentCard(
+                config: cfg,
+                onTap: () => setState(() => _navIndex = 1),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.hourglass_top_rounded,
+                        color: const Color(0xFFFFB900), size: 22),
+                    const SizedBox(height: 10),
+                    Text(
+                      'Piutang Order',
+                      style: TextStyle(
+                          fontSize: 12, color: cfg.textSecondaryColor),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      _formatSingkat(totalPiutang),
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w600,
+                        color: cfg.textPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FluentCard(
+                config: cfg,
+                onTap: () => setState(() => _navIndex = 2),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.shopping_cart_outlined,
+                        color: Color(0xFFFF6B6B), size: 22),
+                    const SizedBox(height: 10),
+                    Text(
+                      'Belanja Bahan',
+                      style: TextStyle(
+                          fontSize: 12, color: cfg.textSecondaryColor),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      _formatSingkat(totalPengeluaran),
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w600,
+                        color: cfg.textPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+
+        // Quick Actions (Windows 11 Action Pills)
+        Text(
+          'Aksi Cepat',
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w600,
+            color: cfg.textPrimaryColor,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: cfg.accentColor,
+                  foregroundColor: cfg.brightness == Brightness.dark
+                      ? const Color(0xFF0A141D)
+                      : Colors.white,
+                  elevation: 0,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () => _openCreateOrderScreen(),
+                icon: const Icon(Icons.add_rounded, size: 20),
+                label: const Text(
+                  'Order Baru',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FluentCard(
+                config: cfg,
+                radius: 10,
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                onTap: () => _showFormPengeluaranDialog(),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.add_shopping_cart_rounded,
+                        size: 18, color: cfg.textPrimaryColor),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Catat Belanja',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        color: cfg.textPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+
+        // Recent Orders Preview
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Order Terbaru',
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w600,
+                color: cfg.textPrimaryColor,
+              ),
+            ),
+            TextButton(
+              onPressed: () => setState(() => _navIndex = 1),
+              child: Text(
+                'Lihat semua',
+                style: TextStyle(color: cfg.accentColor, fontSize: 12.5),
+              ),
+            ),
+          ],
+        ),
+        if (_listPesanan.isEmpty)
+          FluentCard(
+            config: cfg,
+            child: Text(
+              'Belum ada order sablon tercatat.',
+              style: TextStyle(color: cfg.textSecondaryColor),
+            ),
+          )
+        else
+          ..._listPesanan.take(3).map((item) => _buildOrderCard(cfg, item)),
+      ],
+    );
+  }
+
+  Widget _miniStatPill(
+      TemaConfig cfg, String label, String value, Color dotColor) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: cfg.surfaceSubtle,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: cfg.borderColor),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Header tipografi besar khas Metro / Windows Phone Pivot
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'NFY STUDIO',
-                            style: TextStyle(
-                              fontSize: 11,
-                              letterSpacing: 1.8,
-                              fontWeight: FontWeight.w700,
-                              color: cfg.accentColor,
-                            ),
-                          ),
-                          Text(
-                            _pivotTitle(_pivotIndex),
-                            style: TextStyle(
-                              fontSize: 42,
-                              fontWeight: FontWeight.w200,
-                              color: cfg.textPrimaryColor,
-                              height: 1.05,
-                              letterSpacing: -1.0,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          IconButton(
-                            tooltip: 'Tambah Order',
-                            icon: Icon(Icons.add_box_outlined,
-                                color: cfg.textPrimaryColor, size: 26),
-                            onPressed: () => _openCreateOrderScreen(),
-                          ),
-                          IconButton(
-                            tooltip: 'Pengaturan Tema',
-                            icon: Icon(Icons.settings_outlined,
-                                color: cfg.textPrimaryColor, size: 24),
-                            onPressed: _showSettingsSheet,
-                          ),
-                        ],
-                      ),
-                    ],
+                Text(label,
+                    style: TextStyle(
+                        fontSize: 10.5, color: cfg.textSecondaryColor)),
+                Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: cfg.textPrimaryColor,
                   ),
-                ),
-
-                // Metro Pivot Horizontal Text Tabs
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: Row(
-                    children: [
-                      _buildPivotTab(cfg, 0, 'start'),
-                      _buildPivotTab(cfg, 1, 'orders'),
-                      _buildPivotTab(cfg, 2, 'belanja'),
-                      _buildPivotTab(cfg, 3, 'hpp'),
-                    ],
-                  ),
-                ),
-
-                // Konten sesuai tab Pivot
-                Expanded(
-                  child: _buildPivotBody(cfg, kasBersih),
                 ),
               ],
             ),
@@ -1082,388 +1638,234 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  String _pivotTitle(int idx) {
-    switch (idx) {
-      case 1:
-        return 'orders';
-      case 2:
-        return 'belanja';
-      case 3:
-        return 'hpp';
-      case 0:
-      default:
-        return 'dashboard';
-    }
-  }
-
-  Widget _buildPivotTab(TemaConfig cfg, int idx, String label) {
-    final active = _pivotIndex == idx;
-    return GestureDetector(
-      onTap: () => setState(() => _pivotIndex = idx),
-      child: Padding(
-        padding: const EdgeInsets.only(right: 22),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 21,
-            fontWeight: active ? FontWeight.w400 : FontWeight.w200,
-            color: active
-                ? cfg.textPrimaryColor
-                : cfg.textSecondaryColor.withOpacity(0.55),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPivotBody(TemaConfig cfg, int kasBersih) {
-    switch (_pivotIndex) {
-      case 1:
-        return _buildOrdersListMetro(cfg);
-      case 2:
-        return _buildBelanjaListMetro(cfg);
-      case 3:
-        return _KalkulatorHppMetro(
-          temaConfig: cfg,
-          currencyFormatter: currencyFormatter,
-        );
-      case 0:
-      default:
-        return _buildMetroStartTiles(cfg, kasBersih);
-    }
-  }
-
-  // GRID LIVE TILES KHAS METRO UI (sudut tajam 0px, warna flat kontras)
-  Widget _buildMetroStartTiles(TemaConfig cfg, int kasBersih) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
-      child: Column(
-        children: [
-          // Wide Tile: Kas Bersih (Full Width)
-          _MetroLiveTile(
-            height: 118,
-            color: const Color(0xFF0078D7), // Metro Blue
-            icon: Icons.account_balance_wallet_outlined,
-            title: 'KAS BERSIH',
-            bigValue: currencyFormatter.format(kasBersih),
-            subtitle: 'Uang masuk: ${_formatSingkat(totalUangMasuk)}',
-            onTap: () => setState(() => _pivotIndex = 1),
-          ),
-          const SizedBox(height: 8),
-
-          // Row 2: Piutang (Teal/Orange) + Total Kg (Emerald)
-          Row(
-            children: [
-              Expanded(
-                child: _MetroLiveTile(
-                  height: 122,
-                  color: const Color(0xFFD83B01), // Metro Orange/Rust
-                  icon: Icons.hourglass_bottom_sharp,
-                  title: 'PIUTANG ORDER',
-                  bigValue: _formatSingkat(totalPiutang),
-                  subtitle: 'Belum lunas',
-                  onTap: () => setState(() => _pivotIndex = 1),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _MetroLiveTile(
-                  height: 122,
-                  color: const Color(0xFF008A00), // Metro Emerald
-                  icon: Icons.scale_sharp,
-                  title: 'TOTAL PRODUKSI',
-                  bigValue: '$totalKg kg',
-                  subtitle: 'plastik(kg)',
-                  onTap: () => setState(() => _pivotIndex = 1),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-
-          // Row 3: Belanja Bahan (Crimson) + Kalkulator HPP (Purple)
-          Row(
-            children: [
-              Expanded(
-                child: _MetroLiveTile(
-                  height: 122,
-                  color: const Color(0xFFA20025), // Metro Crimson
-                  icon: Icons.shopping_cart_outlined,
-                  title: 'BELANJA BAHAN',
-                  bigValue: _formatSingkat(totalPengeluaran),
-                  subtitle: '${_listPengeluaran.length} catatan',
-                  onTap: () => setState(() => _pivotIndex = 2),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _MetroLiveTile(
-                  height: 122,
-                  color: const Color(0xFF6A00FF), // Metro Indigo/Purple
-                  icon: Icons.calculate_outlined,
-                  title: 'KALKULATOR HPP',
-                  bigValue: 'HPP',
-                  subtitle: 'Hitung modal/kg',
-                  onTap: () => setState(() => _pivotIndex = 3),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-
-          // Row 4: Action Tiles (Order Baru & Belanja Baru & Tema)
-          Row(
-            children: [
-              Expanded(
-                flex: 2,
-                child: _MetroLiveTile(
-                  height: 92,
-                  color: const Color(0xFF00ABA9), // Metro Teal
-                  icon: Icons.add_sharp,
-                  title: 'ORDER BARU',
-                  bigValue: '+ Catat',
-                  subtitle: 'Input nota sablon',
-                  onTap: () => _openCreateOrderScreen(),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _MetroLiveTile(
-                  height: 92,
-                  color: cfg.tileBgNeutral,
-                  textColor: cfg.textPrimaryColor,
-                  icon: Icons.palette_outlined,
-                  title: 'TEMA',
-                  bigValue: '',
-                  subtitle: 'Ganti warna',
-                  onTap: _showSettingsSheet,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-
-          // Wide Summary Tile: Omzet
-          _MetroLiveTile(
-            height: 88,
-            color: const Color(0xFF1BA1E2), // Metro Cyan
-            icon: Icons.trending_up_sharp,
-            title: 'TOTAL OMZET ORDER',
-            bigValue: currencyFormatter.format(totalOmzet),
-            subtitle: '${_listPesanan.length} total order tersimpan',
-            onTap: () => setState(() => _pivotIndex = 1),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOrdersListMetro(TemaConfig cfg) {
+  Widget _buildOrdersView(TemaConfig cfg) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: cfg.accentColor,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.zero),
-                ),
-                onPressed: () => _openCreateOrderScreen(),
-                icon: const Icon(Icons.add_sharp),
-                label: const Text('TAMBAH ORDER BARU'),
-              ),
+        ElevatedButton.icon(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: cfg.accentColor,
+            foregroundColor: cfg.brightness == Brightness.dark
+                ? const Color(0xFF0A141D)
+                : Colors.white,
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
             ),
-          ],
+          ),
+          onPressed: () => _openCreateOrderScreen(),
+          icon: const Icon(Icons.add_rounded),
+          label: const Text(
+            'Tambah Order Sablon Baru',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
         ),
         const SizedBox(height: 12),
         if (_listPesanan.isEmpty)
-          Container(
-            padding: const EdgeInsets.all(24),
-            color: cfg.tileBgNeutral,
+          FluentCard(
+            config: cfg,
             child: Text(
               'Belum ada order sablon.',
               style: TextStyle(color: cfg.textSecondaryColor),
             ),
           )
         else
-          ..._listPesanan.map((item) {
-            final int total = (item['total'] as int?) ?? 0;
-            final int dp = (item['dp'] as int?) ?? 0;
-            final int sisa = total > dp ? total - dp : 0;
-            final bool isLunas = sisa <= 0 ||
-                (item['status']?.toString().toLowerCase() == 'lunas');
-
-            return Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              decoration: BoxDecoration(
-                color: cfg.tileBgNeutral,
-                border: Border(
-                  left: BorderSide(
-                    color: isLunas
-                        ? const Color(0xFF008A00)
-                        : const Color(0xFFD83B01),
-                    width: 6,
-                  ),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            item['pelanggan']?.toString() ?? '-',
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w500,
-                              color: cfg.textPrimaryColor,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          isLunas ? 'LUNAS' : 'BELUM LUNAS',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.8,
-                            color: isLunas
-                                ? const Color(0xFF00A800)
-                                : const Color(0xFFFF6D3F),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${item['qty']} plastik(kg) • ${item['detail'] ?? '-'} • ${item['tanggal'] ?? ''}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: cfg.textSecondaryColor,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          currencyFormatter.format(total),
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w300,
-                            color: cfg.textPrimaryColor,
-                          ),
-                        ),
-                        if (!isLunas)
-                          Text(
-                            'Kurang: ${currencyFormatter.format(sisa)}',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Color(0xFFFF6D3F),
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        _metroMiniAction(
-                          label: 'PDF',
-                          color: cfg.accentColor,
-                          onTap: () => _cetakNotaPdf(item),
-                        ),
-                        if (!isLunas)
-                          _metroMiniAction(
-                            label: 'LUNASI',
-                            color: const Color(0xFF008A00),
-                            onTap: () async {
-                              await DatabaseHelper.instance
-                                  .lunasiPesanan(item['id'] as int, total);
-                              _refreshData();
-                            },
-                          ),
-                        _metroMiniAction(
-                          label: 'EDIT',
-                          color: const Color(0xFF555555),
-                          onTap: () =>
-                              _openCreateOrderScreen(existingItem: item),
-                        ),
-                        _metroMiniAction(
-                          label: 'HAPUS',
-                          color: const Color(0xFFA20025),
-                          onTap: () async {
-                            await DatabaseHelper.instance
-                                .deletePesanan(item['id'] as int);
-                            _refreshData();
-                          },
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }),
+          ..._listPesanan.map((item) => _buildOrderCard(cfg, item)),
       ],
     );
   }
 
-  Widget _metroMiniAction({
-    required String label,
-    required Color color,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        color: color,
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 10.5,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.6,
-          ),
+  Widget _buildOrderCard(TemaConfig cfg, Map<String, dynamic> item) {
+    final int total = (item['total'] as int?) ?? 0;
+    final int dp = (item['dp'] as int?) ?? 0;
+    final int sisa = total > dp ? total - dp : 0;
+    final bool isLunas =
+        sisa <= 0 || (item['status']?.toString().toLowerCase() == 'lunas');
+    final statusColor =
+        isLunas ? const Color(0xFF4CCB7E) : const Color(0xFFFFB900);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: FluentCard(
+        config: cfg,
+        radius: 12,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    item['pelanggan']?.toString() ?? '-',
+                    style: TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w600,
+                      color: cfg.textPrimaryColor,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: statusColor.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(99),
+                    border: Border.all(color: statusColor.withOpacity(0.4)),
+                  ),
+                  child: Text(
+                    isLunas ? 'Lunas' : 'Belum Lunas',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: statusColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${item['qty']} plastik(kg) • ${item['detail'] ?? '-'} • ${item['tanggal'] ?? ''}',
+              style: TextStyle(fontSize: 12, color: cfg.textSecondaryColor),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  currencyFormatter.format(total),
+                  style: TextStyle(
+                    fontSize: 16.5,
+                    fontWeight: FontWeight.w600,
+                    color: cfg.textPrimaryColor,
+                  ),
+                ),
+                if (!isLunas)
+                  Text(
+                    'Kurang: ${currencyFormatter.format(sisa)}',
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: Color(0xFFFFB900),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                _fluentActionChip(
+                  cfg,
+                  label: 'Cetak PDF',
+                  icon: Icons.picture_as_pdf_outlined,
+                  color: cfg.accentColor,
+                  onTap: () => _cetakNotaPdf(item),
+                ),
+                if (!isLunas)
+                  _fluentActionChip(
+                    cfg,
+                    label: 'Lunasi',
+                    icon: Icons.check_circle_outline_rounded,
+                    color: const Color(0xFF4CCB7E),
+                    onTap: () async {
+                      await DatabaseHelper.instance
+                          .lunasiPesanan(item['id'] as int, total);
+                      _refreshData();
+                    },
+                  ),
+                _fluentActionChip(
+                  cfg,
+                  label: 'Edit',
+                  icon: Icons.edit_outlined,
+                  color: cfg.textSecondaryColor,
+                  onTap: () => _openCreateOrderScreen(existingItem: item),
+                ),
+                _fluentActionChip(
+                  cfg,
+                  label: 'Hapus',
+                  icon: Icons.delete_outline_rounded,
+                  color: const Color(0xFFFF6B6B),
+                  onTap: () async {
+                    await DatabaseHelper.instance
+                        .deletePesanan(item['id'] as int);
+                    _refreshData();
+                  },
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildBelanjaListMetro(TemaConfig cfg) {
+  Widget _fluentActionChip(
+    TemaConfig cfg, {
+    required String label,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.12),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: color.withOpacity(0.32)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: color),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontSize: 11.5,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBelanjaView(TemaConfig cfg) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
       children: [
         ElevatedButton.icon(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFA20025),
-            foregroundColor: Colors.white,
+            backgroundColor: cfg.accentColor,
+            foregroundColor: cfg.brightness == Brightness.dark
+                ? const Color(0xFF0A141D)
+                : Colors.white,
             elevation: 0,
             padding: const EdgeInsets.symmetric(vertical: 14),
-            shape:
-                const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
           ),
           onPressed: () => _showFormPengeluaranDialog(),
-          icon: const Icon(Icons.add_sharp),
-          label: const Text('CATAT BELANJA BAHAN'),
+          icon: const Icon(Icons.add_rounded),
+          label: const Text(
+            'Catat Belanja Bahan',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
         ),
         const SizedBox(height: 12),
         if (_listPengeluaran.isEmpty)
-          Container(
-            padding: const EdgeInsets.all(24),
-            color: cfg.tileBgNeutral,
+          FluentCard(
+            config: cfg,
             child: Text(
               'Belum ada catatan belanja bahan.',
               style: TextStyle(color: cfg.textSecondaryColor),
@@ -1471,52 +1873,64 @@ class _HomePageState extends State<HomePage> {
           )
         else
           ..._listPengeluaran.map((item) {
-            return Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              decoration: BoxDecoration(
-                color: cfg.tileBgNeutral,
-                border: const Border(
-                  left: BorderSide(color: Color(0xFFA20025), width: 6),
-                ),
-              ),
-              child: ListTile(
-                title: Text(
-                  item['keterangan']?.toString() ?? '-',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    color: cfg.textPrimaryColor,
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: FluentCard(
+                config: cfg,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFF6B6B).withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(Icons.shopping_bag_outlined,
+                        color: Color(0xFFFF6B6B), size: 20),
                   ),
-                ),
-                subtitle: Text(
-                  item['tanggal']?.toString() ?? '',
-                  style: TextStyle(color: cfg.textSecondaryColor, fontSize: 12),
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      currencyFormatter.format(item['nominal'] ?? 0),
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: cfg.textPrimaryColor,
+                  title: Text(
+                    item['keterangan']?.toString() ?? '-',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: cfg.textPrimaryColor,
+                      fontSize: 14,
+                    ),
+                  ),
+                  subtitle: Text(
+                    item['tanggal']?.toString() ?? '',
+                    style:
+                        TextStyle(color: cfg.textSecondaryColor, fontSize: 12),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        currencyFormatter.format(item['nominal'] ?? 0),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: cfg.textPrimaryColor,
+                          fontSize: 13.5,
+                        ),
                       ),
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.edit_outlined,
-                          size: 18, color: cfg.textSecondaryColor),
-                      onPressed: () =>
-                          _showFormPengeluaranDialog(existingItem: item),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.delete_outline,
-                          size: 18, color: Color(0xFFA20025)),
-                      onPressed: () async {
-                        await DatabaseHelper.instance
-                            .deletePengeluaran(item['id'] as int);
-                        _refreshData();
-                      },
-                    ),
-                  ],
+                      IconButton(
+                        icon: Icon(Icons.edit_outlined,
+                            size: 18, color: cfg.textSecondaryColor),
+                        onPressed: () =>
+                            _showFormPengeluaranDialog(existingItem: item),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline_rounded,
+                            size: 18, color: Color(0xFFFF6B6B)),
+                        onPressed: () async {
+                          await DatabaseHelper.instance
+                              .deletePengeluaran(item['id'] as int);
+                          _refreshData();
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -1526,104 +1940,39 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-class _MetroLiveTile extends StatelessWidget {
-  final double height;
-  final Color color;
-  final Color textColor;
-  final IconData icon;
-  final String title;
-  final String bigValue;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  const _MetroLiveTile({
-    required this.height,
-    required this.color,
-    this.textColor = Colors.white,
-    required this.icon,
-    required this.title,
-    required this.bigValue,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.zero,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          height: height,
-          width: double.infinity,
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: textColor.withOpacity(0.85),
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.9,
-                      ),
-                    ),
-                  ),
-                  Icon(icon, color: textColor.withOpacity(0.85), size: 20),
-                ],
-              ),
-              if (bigValue.isNotEmpty)
-                Text(
-                  bigValue,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: textColor,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w300,
-                    height: 1.05,
-                  ),
-                ),
-              Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: textColor.withOpacity(0.78),
-                  fontSize: 11,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+InputDecoration _fluentInputDeco(
+    TemaConfig cfg, String label, IconData icon) {
+  return InputDecoration(
+    labelText: label,
+    prefixIcon: Icon(icon, size: 19, color: cfg.textSecondaryColor),
+    filled: true,
+    fillColor: cfg.surfaceSubtle,
+    labelStyle: TextStyle(color: cfg.textSecondaryColor, fontSize: 13),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(color: cfg.borderColor),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(color: cfg.accentColor, width: 1.5),
+    ),
+  );
 }
 
-class _KalkulatorHppMetro extends StatefulWidget {
+class _KalkulatorHppFluent extends StatefulWidget {
   final TemaConfig temaConfig;
   final NumberFormat currencyFormatter;
 
-  const _KalkulatorHppMetro({
+  const _KalkulatorHppFluent({
     required this.temaConfig,
     required this.currencyFormatter,
   });
 
   @override
-  State<_KalkulatorHppMetro> createState() => _KalkulatorHppMetroState();
+  State<_KalkulatorHppFluent> createState() => _KalkulatorHppFluentState();
 }
 
-class _KalkulatorHppMetroState extends State<_KalkulatorHppMetro> {
+class _KalkulatorHppFluentState extends State<_KalkulatorHppFluent> {
   final plastikCtrl = TextEditingController();
   final tintaCtrl = TextEditingController();
   final screenCtrl = TextEditingController();
@@ -1655,145 +2004,130 @@ class _KalkulatorHppMetroState extends State<_KalkulatorHppMetro> {
   @override
   Widget build(BuildContext context) {
     final cfg = widget.temaConfig;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
+      children: [
+        FluentCard(
+          config: cfg,
+          radius: 14,
+          child: Column(
             children: [
-              Expanded(
-                child: TextField(
-                  controller: qtyCtrl,
-                  keyboardType: TextInputType.number,
-                  onChanged: (_) => _hitung(),
-                  style: TextStyle(color: cfg.textPrimaryColor),
-                  decoration: InputDecoration(
-                    labelText: 'plastik(kg)',
-                    filled: true,
-                    fillColor: cfg.tileBgNeutral,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: cfg.borderColor),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: qtyCtrl,
+                      keyboardType: TextInputType.number,
+                      onChanged: (_) => _hitung(),
+                      style: TextStyle(color: cfg.textPrimaryColor),
+                      decoration: _fluentInputDeco(
+                        cfg,
+                        'plastik(kg)',
+                        Icons.scale_outlined,
+                      ),
                     ),
                   ),
-                ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: TextField(
+                      controller: plastikCtrl,
+                      keyboardType: TextInputType.number,
+                      onChanged: (_) => _hitung(),
+                      style: TextStyle(color: cfg.textPrimaryColor),
+                      decoration: _fluentInputDeco(
+                        cfg,
+                        'Harga/kg',
+                        Icons.sell_outlined,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TextField(
-                  controller: plastikCtrl,
-                  keyboardType: TextInputType.number,
-                  onChanged: (_) => _hitung(),
-                  style: TextStyle(color: cfg.textPrimaryColor),
-                  decoration: InputDecoration(
-                    labelText: 'Harga plastik(kg)',
-                    filled: true,
-                    fillColor: cfg.tileBgNeutral,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: cfg.borderColor),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: tintaCtrl,
+                      keyboardType: TextInputType.number,
+                      onChanged: (_) => _hitung(),
+                      style: TextStyle(color: cfg.textPrimaryColor),
+                      decoration: _fluentInputDeco(
+                        cfg,
+                        'Biaya Tinta',
+                        Icons.color_lens_outlined,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: TextField(
+                      controller: screenCtrl,
+                      keyboardType: TextInputType.number,
+                      onChanged: (_) => _hitung(),
+                      style: TextStyle(color: cfg.textPrimaryColor),
+                      decoration: _fluentInputDeco(
+                        cfg,
+                        'Biaya Screen',
+                        Icons.layers_outlined,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: marginCtrl,
+                keyboardType: TextInputType.number,
+                onChanged: (_) => _hitung(),
+                style: TextStyle(color: cfg.textPrimaryColor),
+                decoration: _fluentInputDeco(
+                  cfg,
+                  'Target Laba / Margin (%)',
+                  Icons.trending_up_rounded,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Row(
+        ),
+        const SizedBox(height: 14),
+        FluentCard(
+          config: cfg,
+          radius: 14,
+          tintColor: cfg.accentColor.withOpacity(0.14),
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: TextField(
-                  controller: tintaCtrl,
-                  keyboardType: TextInputType.number,
-                  onChanged: (_) => _hitung(),
-                  style: TextStyle(color: cfg.textPrimaryColor),
-                  decoration: InputDecoration(
-                    labelText: 'Total Biaya Tinta',
-                    filled: true,
-                    fillColor: cfg.tileBgNeutral,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: cfg.borderColor),
-                    ),
-                  ),
+              Text(
+                'Hasil Perhitungan HPP',
+                style: TextStyle(
+                  color: cfg.accentColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TextField(
-                  controller: screenCtrl,
-                  keyboardType: TextInputType.number,
-                  onChanged: (_) => _hitung(),
-                  style: TextStyle(color: cfg.textPrimaryColor),
-                  decoration: InputDecoration(
-                    labelText: 'Biaya Afdruk/Screen',
-                    filled: true,
-                    fillColor: cfg.tileBgNeutral,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.zero,
-                      borderSide: BorderSide(color: cfg.borderColor),
-                    ),
-                  ),
+              const SizedBox(height: 10),
+              Text(
+                'Modal / plastik(kg): ${widget.currencyFormatter.format(hppPerKg)}',
+                style: TextStyle(
+                  color: cfg.textPrimaryColor,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Saran Jual: ${widget.currencyFormatter.format(saranHargaJual)} / kg',
+                style: TextStyle(
+                  color: cfg.textPrimaryColor,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          TextField(
-            controller: marginCtrl,
-            keyboardType: TextInputType.number,
-            onChanged: (_) => _hitung(),
-            style: TextStyle(color: cfg.textPrimaryColor),
-            decoration: InputDecoration(
-              labelText: 'Target Laba / Margin (%)',
-              filled: true,
-              fillColor: cfg.tileBgNeutral,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.zero,
-                borderSide: BorderSide(color: cfg.borderColor),
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.all(18),
-            color: const Color(0xFF6A00FF),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'HASIL PERHITUNGAN HPP',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.0,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'HPP / plastik(kg): ${widget.currencyFormatter.format(hppPerKg)}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w300,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Saran Jual: ${widget.currencyFormatter.format(saranHargaJual)} / kg',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -1893,155 +2227,186 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
 
     return Scaffold(
       backgroundColor: cfg.scaffoldBgColor,
-      appBar: AppBar(
-        backgroundColor: cfg.scaffoldBgColor,
-        foregroundColor: cfg.textPrimaryColor,
-        elevation: 0,
-        title: Text(
-          isEditing ? 'edit order' : 'order baru',
-          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w200),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [cfg.gradientTop, cfg.gradientBottom],
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _pelangganCtrl,
-              style: TextStyle(color: cfg.textPrimaryColor),
-              decoration: InputDecoration(
-                labelText: 'Nama Pelanggan / Toko',
-                filled: true,
-                fillColor: cfg.tileBgNeutral,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.zero,
-                  borderSide: BorderSide(color: cfg.borderColor),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _qtyCtrl,
-                    keyboardType: TextInputType.number,
-                    style: TextStyle(color: cfg.textPrimaryColor),
-                    decoration: InputDecoration(
-                      labelText: 'plastik(kg)',
-                      filled: true,
-                      fillColor: cfg.tileBgNeutral,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(color: cfg.borderColor),
-                      ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: Icon(Icons.arrow_back_rounded,
+                          color: cfg.textPrimaryColor),
+                      onPressed: () => Navigator.pop(context),
                     ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextField(
-                    controller: _hargaCtrl,
-                    keyboardType: TextInputType.number,
-                    style: TextStyle(color: cfg.textPrimaryColor),
-                    decoration: InputDecoration(
-                      labelText: 'Harga / plastik(kg)',
-                      filled: true,
-                      fillColor: cfg.tileBgNeutral,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(color: cfg.borderColor),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _dpCtrl,
-              keyboardType: TextInputType.number,
-              style: TextStyle(color: cfg.textPrimaryColor),
-              decoration: InputDecoration(
-                labelText: 'DP / Uang Muka (Rp)',
-                filled: true,
-                fillColor: cfg.tileBgNeutral,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.zero,
-                  borderSide: BorderSide(color: cfg.borderColor),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _detailCtrl,
-              style: TextStyle(color: cfg.textPrimaryColor),
-              decoration: InputDecoration(
-                labelText: 'Deskripsi (Ukuran & Warna Tinta)',
-                filled: true,
-                fillColor: cfg.tileBgNeutral,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.zero,
-                  borderSide: BorderSide(color: cfg.borderColor),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'JENIS PLASTIK',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.0,
-                color: cfg.textSecondaryColor,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: _kategoriChips.map((kat) {
-                final selected = _selectedCategory == kat;
-                return InkWell(
-                  onTap: () => setState(() => _selectedCategory = kat),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 10),
-                    color: selected ? cfg.accentColor : cfg.tileBgNeutral,
-                    child: Text(
-                      kat,
+                    Text(
+                      isEditing ? 'Edit Order' : 'Order Baru',
                       style: TextStyle(
-                        color: selected ? Colors.white : cfg.textPrimaryColor,
+                        fontSize: 20,
                         fontWeight: FontWeight.w600,
-                        fontSize: 12.5,
+                        color: cfg.textPrimaryColor,
                       ),
                     ),
-                  ),
-                );
-              }).toList(),
-            ),
-            const SizedBox(height: 22),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: cfg.accentColor,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.zero),
-              ),
-              onPressed: _simpanOrder,
-              child: Text(
-                isEditing ? 'SIMPAN PERUBAHAN' : 'SIMPAN ORDER',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
+                  ],
                 ),
               ),
-            ),
-          ],
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+                  children: [
+                    FluentCard(
+                      config: cfg,
+                      radius: 14,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          TextField(
+                            controller: _pelangganCtrl,
+                            style: TextStyle(color: cfg.textPrimaryColor),
+                            decoration: _fluentInputDeco(
+                              cfg,
+                              'Nama Pelanggan / Toko',
+                              Icons.person_outline_rounded,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  controller: _qtyCtrl,
+                                  keyboardType: TextInputType.number,
+                                  style:
+                                      TextStyle(color: cfg.textPrimaryColor),
+                                  decoration: _fluentInputDeco(
+                                    cfg,
+                                    'plastik(kg)',
+                                    Icons.scale_outlined,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: TextField(
+                                  controller: _hargaCtrl,
+                                  keyboardType: TextInputType.number,
+                                  style:
+                                      TextStyle(color: cfg.textPrimaryColor),
+                                  decoration: _fluentInputDeco(
+                                    cfg,
+                                    'Harga / kg',
+                                    Icons.payments_outlined,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: _dpCtrl,
+                            keyboardType: TextInputType.number,
+                            style: TextStyle(color: cfg.textPrimaryColor),
+                            decoration: _fluentInputDeco(
+                              cfg,
+                              'DP / Uang Muka (Rp)',
+                              Icons.account_balance_wallet_outlined,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: _detailCtrl,
+                            style: TextStyle(color: cfg.textPrimaryColor),
+                            decoration: _fluentInputDeco(
+                              cfg,
+                              'Deskripsi (Ukuran & Warna Tinta)',
+                              Icons.notes_rounded,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Jenis Plastik',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: cfg.textPrimaryColor,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: _kategoriChips.map((kat) {
+                        final selected = _selectedCategory == kat;
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(10),
+                          onTap: () =>
+                              setState(() => _selectedCategory = kat),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 10),
+                            decoration: BoxDecoration(
+                              color: selected
+                                  ? cfg.accentColor.withOpacity(0.22)
+                                  : cfg.surfaceColor,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: selected
+                                    ? cfg.accentColor
+                                    : cfg.borderColor,
+                              ),
+                            ),
+                            child: Text(
+                              kat,
+                              style: TextStyle(
+                                color: selected
+                                    ? cfg.accentColor
+                                    : cfg.textPrimaryColor,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12.5,
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 22),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: cfg.accentColor,
+                        foregroundColor: cfg.brightness == Brightness.dark
+                            ? const Color(0xFF0A141D)
+                            : Colors.white,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      onPressed: _simpanOrder,
+                      child: Text(
+                        isEditing ? 'Simpan Perubahan' : 'Simpan Order',
+                        style: const TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

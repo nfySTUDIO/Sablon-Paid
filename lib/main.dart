@@ -378,7 +378,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Sablon Paid - Kas & Pembukuan Sablon • $1.5.9',
+                  r'Sablon Paid - Kas & Pembukuan Sablon • $1.5.9',
                   style: TextStyle(
                     fontSize: 12.5,
                     color: cfg.textSecondaryColor,

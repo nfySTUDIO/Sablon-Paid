@@ -10,6 +10,9 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:image_picker/image_picker.dart';
 
+const String kAppVersion = 'v1.2.0 (12)';
+const String kDeveloperName = 'nfy STUDIO';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const SablonApp());
@@ -66,7 +69,7 @@ class TemaConfig {
           gradientBottom: const Color(0xFF17181B),
           textPrimaryColor: const Color(0xFFF3F3F3),
           textSecondaryColor: const Color(0xFFABABAB),
-          accentColor: const Color(0xFF60CDFF), // Win11 Dark Accent Blue
+          accentColor: const Color(0xFF60CDFF),
           surfaceColor: Colors.white.withOpacity(0.065),
           surfaceSubtle: Colors.white.withOpacity(0.04),
           borderColor: Colors.white.withOpacity(0.095),
@@ -82,7 +85,7 @@ class TemaConfig {
           gradientBottom: const Color(0xFFF6F6F6),
           textPrimaryColor: const Color(0xFF1A1A1A),
           textSecondaryColor: const Color(0xFF5F6368),
-          accentColor: const Color(0xFF0067C0), // Win11 Light Accent Blue
+          accentColor: const Color(0xFF0067C0),
           surfaceColor: Colors.white.withOpacity(0.76),
           surfaceSubtle: Colors.black.withOpacity(0.03),
           borderColor: Colors.black.withOpacity(0.075),
@@ -216,7 +219,7 @@ class _SablonAppState extends State<SablonApp> {
     final config = TemaConfig.dariPilihan(_temaAktif);
 
     return MaterialApp(
-      title: 'nfy STUDIO  - Sablon Paid',
+      title: 'nfy STUDIO - Sablon Paid',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: config.brightness,
@@ -243,7 +246,6 @@ class _SablonAppState extends State<SablonApp> {
   }
 }
 
-/// Reusable Fluent / Acrylic Card Widget
 class FluentCard extends StatelessWidget {
   final Widget child;
   final TemaConfig config;
@@ -366,7 +368,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  'nfy STUDIO',
+                  nfy STUIDO - Gemini - github ,
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w600,
@@ -376,9 +378,9 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Kas & Pembukuan Sablon',
+                  'Sablon Paid - Kas & Pembukuan Sablon • $1.5.9',
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 12.5,
                     color: cfg.textSecondaryColor,
                   ),
                 ),
@@ -534,7 +536,7 @@ class _HomePageState extends State<HomePage> {
   List<Map<String, dynamic>> _listPesanan = [];
   List<Map<String, dynamic>> _listPengeluaran = [];
 
-  int _navIndex = 0; // 0: Beranda, 1: Order, 2: Belanja, 3: HPP
+  int _navIndex = 0;
 
   int totalUangMasuk = 0;
   int totalPiutang = 0;
@@ -626,6 +628,51 @@ class _HomePageState extends State<HomePage> {
         );
       }
     }
+  }
+
+  void _showAboutDialog() {
+    final cfg = widget.temaConfig;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: cfg.scaffoldBgColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: cfg.borderColor),
+        ),
+        title: Row(
+          children: [
+            Icon(Icons.info_outline_rounded, color: cfg.accentColor),
+            const SizedBox(width: 8),
+            Text(
+              'Tentang Aplikasi',
+              style: TextStyle(color: cfg.textPrimaryColor, fontSize: 18),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Developer: $kDeveloperName',
+                style: TextStyle(
+                    color: cfg.textPrimaryColor, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 6),
+            Text('App Version: $kAppVersion',
+                style: TextStyle(color: cfg.textSecondaryColor)),
+            const SizedBox(height: 6),
+            Text('Database: sablon_book_v12.db',
+                style: TextStyle(color: cfg.textSecondaryColor, fontSize: 12)),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text('Tutup', style: TextStyle(color: cfg.accentColor)),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showSettingsSheet() {
@@ -850,7 +897,7 @@ class _HomePageState extends State<HomePage> {
                     pw.Column(
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
-                        pw.Text('nfy STUDIO',
+                        pw.Text(kDeveloperName,
                             style: pw.TextStyle(
                                 fontSize: 16,
                                 fontWeight: pw.FontWeight.bold,
@@ -982,7 +1029,7 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   pw.Text('Penerima: ( _____________ )',
                       style: const pw.TextStyle(fontSize: 9.5)),
-                  pw.Text('Hormat Kami: nfy STUDIO',
+                  pw.Text('Hormat Kami: $kDeveloperName',
                       style: pw.TextStyle(
                           fontSize: 9.5, fontWeight: pw.FontWeight.bold)),
                 ],
@@ -1164,7 +1211,6 @@ class _HomePageState extends State<HomePage> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background Mica Gradient / Wallpaper Galeri
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -1183,14 +1229,14 @@ class _HomePageState extends State<HomePage> {
               color: cfg.scaffoldBgColor.withOpacity(0.72),
             ),
           ],
-
           SafeArea(
             child: Column(
               children: [
-                // Windows 11 Top App Bar (Clean & Rounded)
+                // Top App Bar + Info App Version & Developer di kanan atas
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Container(
                         width: 40,
@@ -1208,7 +1254,7 @@ class _HomePageState extends State<HomePage> {
                           size: 22,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1216,22 +1262,54 @@ class _HomePageState extends State<HomePage> {
                             Text(
                               _navTitle(_navIndex),
                               style: TextStyle(
-                                fontSize: 20,
+                                fontSize: 19,
                                 fontWeight: FontWeight.w600,
                                 color: cfg.textPrimaryColor,
                                 letterSpacing: -0.3,
                               ),
                             ),
                             Text(
-                              'nfy STUDIO • Pembukuan Sablon',
+                              'Pembukuan Sablon',
                               style: TextStyle(
-                                fontSize: 11.5,
+                                fontSize: 11,
                                 color: cfg.textSecondaryColor,
                               ),
                             ),
                           ],
                         ),
                       ),
+                      InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: _showAboutDialog,
+                        child: FluentCard(
+                          config: cfg,
+                          radius: 10,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 9, vertical: 6),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                kDeveloperName,
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: cfg.accentColor,
+                                ),
+                              ),
+                              Text(
+                                kAppVersion,
+                                style: TextStyle(
+                                  fontSize: 9.5,
+                                  color: cfg.textSecondaryColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
                       FluentCard(
                         config: cfg,
                         radius: 10,
@@ -1246,8 +1324,6 @@ class _HomePageState extends State<HomePage> {
                     ],
                   ),
                 ),
-
-                // Main Content
                 Expanded(
                   child: _buildBody(cfg, kasBersih),
                 ),
@@ -1256,8 +1332,6 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-
-      // Floating Windows 11 Taskbar / Dock Navigation
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
         child: FluentCard(
@@ -1363,7 +1437,6 @@ class _HomePageState extends State<HomePage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
       children: [
-        // Hero Acrylic Summary Card
         FluentCard(
           config: cfg,
           radius: 16,
@@ -1435,8 +1508,6 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         const SizedBox(height: 12),
-
-        // 2x2 Bento Stat Grid ala Windows 11 Widgets
         Row(
           children: [
             Expanded(
@@ -1446,8 +1517,8 @@ class _HomePageState extends State<HomePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.hourglass_top_rounded,
-                        color: const Color(0xFFFFB900), size: 22),
+                    const Icon(Icons.hourglass_top_rounded,
+                        color: Color(0xFFFFB900), size: 22),
                     const SizedBox(height: 10),
                     Text(
                       'Piutang Order',
@@ -1499,8 +1570,6 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         const SizedBox(height: 14),
-
-        // Quick Actions (Windows 11 Action Pills)
         Text(
           'Aksi Cepat',
           style: TextStyle(
@@ -1560,8 +1629,6 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         const SizedBox(height: 18),
-
-        // Recent Orders Preview
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -2154,13 +2221,15 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
   late TextEditingController _qtyCtrl;
   late TextEditingController _hargaCtrl;
   late TextEditingController _dpCtrl;
-  late String _tanggalOrder;
+  late DateTime _selectedDate;
 
   final List<String> _kategoriChips = [
     'Plastik HD',
     'Plastik PE',
     'Plastik PP',
+    'Plastik OPP',
     'Paper Bag',
+    'Cup Sablon',
   ];
   String _selectedCategory = 'Plastik HD';
 
@@ -2176,8 +2245,38 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
     _hargaCtrl =
         TextEditingController(text: item?['harga_satuan']?.toString() ?? '');
     _dpCtrl = TextEditingController(text: item?['dp']?.toString() ?? '');
-    _tanggalOrder = item?['tanggal']?.toString() ??
-        DateFormat('dd MMM yyyy').format(DateTime.now());
+
+    _selectedDate = DateTime.now();
+    final rawDate = item?['tanggal']?.toString();
+    if (rawDate != null && rawDate.isNotEmpty) {
+      try {
+        _selectedDate = DateFormat('dd MMM yyyy').parse(rawDate);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _pilihTanggalOrder() async {
+    final cfg = widget.temaConfig;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2035),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: cfg.accentColor,
+              brightness: cfg.brightness,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+    if (picked != null) {
+      setState(() => _selectedDate = picked);
+    }
   }
 
   Future<void> _simpanOrder() async {
@@ -2198,6 +2297,8 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
         ? _selectedCategory
         : '${_detailCtrl.text.trim()} ($_selectedCategory)';
 
+    final tanggalFormatted = DateFormat('dd MMM yyyy').format(_selectedDate);
+
     final rowData = {
       'pelanggan': _pelangganCtrl.text.trim(),
       'detail': detailFinal,
@@ -2206,7 +2307,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
       'total': total,
       'dp': dp,
       'status': dp >= total ? 'Lunas' : 'Belum Lunas',
-      'tanggal': _tanggalOrder,
+      'tanggal': tanggalFormatted,
     };
 
     if (widget.existingItem != null) {
@@ -2224,6 +2325,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
   Widget build(BuildContext context) {
     final cfg = widget.temaConfig;
     final isEditing = widget.existingItem != null;
+    final tanggalLabel = DateFormat('dd MMM yyyy').format(_selectedDate);
 
     return Scaffold(
       backgroundColor: cfg.scaffoldBgColor,
@@ -2247,12 +2349,41 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                           color: cfg.textPrimaryColor),
                       onPressed: () => Navigator.pop(context),
                     ),
-                    Text(
-                      isEditing ? 'Edit Order' : 'Order Baru',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                        color: cfg.textPrimaryColor,
+                    Expanded(
+                      child: Text(
+                        isEditing ? 'Edit Order' : 'Catat Order Baru',
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w600,
+                          color: cfg.textPrimaryColor,
+                        ),
+                      ),
+                    ),
+                    FluentCard(
+                      config: cfg,
+                      radius: 10,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            kDeveloperName,
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700,
+                              color: cfg.accentColor,
+                            ),
+                          ),
+                          Text(
+                            kAppVersion,
+                            style: TextStyle(
+                              fontSize: 9.5,
+                              color: cfg.textSecondaryColor,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -2275,6 +2406,54 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                               cfg,
                               'Nama Pelanggan / Toko',
                               Icons.person_outline_rounded,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          // Tanggal Order bisa diubah via DatePicker
+                          InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: _pilihTanggalOrder,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 13),
+                              decoration: BoxDecoration(
+                                color: cfg.surfaceSubtle,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                    color: cfg.accentColor.withOpacity(0.45)),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.calendar_today_rounded,
+                                      size: 19, color: cfg.accentColor),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Tanggal Order (tap untuk ubah)',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: cfg.textSecondaryColor,
+                                          ),
+                                        ),
+                                        Text(
+                                          tanggalLabel,
+                                          style: TextStyle(
+                                            fontSize: 14.5,
+                                            fontWeight: FontWeight.w600,
+                                            color: cfg.textPrimaryColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Icon(Icons.edit_calendar_rounded,
+                                      size: 18, color: cfg.accentColor),
+                                ],
+                              ),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -2302,7 +2481,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                                       TextStyle(color: cfg.textPrimaryColor),
                                   decoration: _fluentInputDeco(
                                     cfg,
-                                    'Harga / kg',
+                                    'Harga / plastik(kg)',
                                     Icons.payments_outlined,
                                   ),
                                 ),
@@ -2316,7 +2495,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                             style: TextStyle(color: cfg.textPrimaryColor),
                             decoration: _fluentInputDeco(
                               cfg,
-                              'DP / Uang Muka (Rp)',
+                              'Uang Muka / DP (Isi 0 jika belum bayar)',
                               Icons.account_balance_wallet_outlined,
                             ),
                           ),
@@ -2335,7 +2514,7 @@ class _CreateNewOrderScreenState extends State<CreateNewOrderScreen> {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      'Jenis Plastik',
+                      'Kategori Kemasan',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,

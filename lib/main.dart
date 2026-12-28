@@ -368,7 +368,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  nfy STUIDO - Gemini - github ,
+                  'nfy STUIDO - Gemini - github' ,
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w600,

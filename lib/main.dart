@@ -253,6 +253,7 @@ class FluentCard extends StatelessWidget {
   final double radius;
   final VoidCallback? onTap;
   final Color? tintColor;
+  final bool useBlur;
 
   const FluentCard({
     super.key,
@@ -262,40 +263,49 @@ class FluentCard extends StatelessWidget {
     this.radius = 12,
     this.onTap,
     this.tintColor,
+    this.useBlur = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final content = ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: config.blurSigma,
-          sigmaY: config.blurSigma,
-        ),
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            color: tintColor ?? config.surfaceColor,
-            borderRadius: BorderRadius.circular(radius),
-            border: Border.all(color: config.borderColor, width: 1),
-          ),
-          child: child,
-        ),
+    final box = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: tintColor ??
+            (useBlur
+                ? config.surfaceColor
+                : config.scaffoldBgColor.withOpacity(0.86)),
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: config.borderColor, width: 1),
       ),
+      child: child,
     );
 
-    if (onTap != null) {
-      return Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(radius),
-          onTap: onTap,
-          child: content,
-        ),
-      );
-    }
-    return content;
+    final content = useBlur
+        ? ClipRRect(
+            borderRadius: BorderRadius.circular(radius),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(
+                sigmaX: (config.blurSigma * 0.5).clamp(4, 12),
+                sigmaY: (config.blurSigma * 0.5).clamp(4, 12),
+              ),
+              child: box,
+            ),
+          )
+        : ClipRRect(
+            borderRadius: BorderRadius.circular(radius),
+            child: box,
+          );
+
+    if (onTap == null) return content;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(radius),
+        onTap: onTap,
+        child: content,
+      ),
+    );
   }
 }
 
@@ -378,7 +388,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  r'Sablon Paid - Kas & Pembukuan Sablon • $1.5.9',
+                  'Sablon Paid - Kas & Pembukuan Sablon',
                   style: TextStyle(
                     fontSize: 12.5,
                     color: cfg.textSecondaryColor,
@@ -413,7 +423,7 @@ class DatabaseHelper {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('sablon_book_v12.db');
+    _database = await _initDB('sablon_paid_v1.4.1.db');
     return _database!;
   }
 
